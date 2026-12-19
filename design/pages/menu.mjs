@@ -2,6 +2,12 @@ import { CONTACT } from "../content/business.mjs";
 import { MENU } from "../content/menu.mjs";
 import { box, el, flex, grid, heading, layout, link, photo, priceList, section, sign, text } from "../lib/nodes.mjs";
 
+/** "Sliders and bao" -> "sliders-and-bao", unless a menu group already has that id. */
+const listId = (name) => {
+	const id = name.toLowerCase().replace(/\W+/g, "-");
+	return MENU.some((item) => item.id === id) ? {} : { htmlId: id };
+};
+
 const group = (ctx, { id, title, japanese, photo: picture, lists }) =>
 	grid("menu_group layout_grid", { columns: 3, columnsTablet: 1 }, [
 		flex("menu_heading", [
@@ -13,7 +19,7 @@ const group = (ctx, { id, title, japanese, photo: picture, lists }) =>
 				// A group with one list of the same name already has its heading.
 				name !== title && heading(3, name, "heading-style-h4"),
 				priceList(name, items),
-			], lists.length === 1 ? { style: { gridColumnSpan: 2 }, devices: { mobile: { gridColumnSpan: 1 } } } : {})), {
+			], lists.length === 1 ? { style: { gridColumnSpan: 2 }, devices: { mobile: { gridColumnSpan: 1 } } } : listId(name))), {
 			style: { gridColumnSpan: 2 },
 			devices: { tablet: { gridColumnSpan: 1 } },
 		}),

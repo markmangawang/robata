@@ -22,7 +22,7 @@ visitor does one of these (no order of importance was given):
 - comes to dine in
 - calls or messages to order takeout or curbside pickup
 - orders party platters
-- asks to reserve a table or the private room
+- reserves a table or the private room, by phone or Messenger
 
 ## Positioning
 
@@ -53,7 +53,7 @@ Undecided or unconfirmed:
 
 - Opening hours: Facebook marks them as about two years old.
 - Menu prices (July 2026) and platter prices (December 2026), taken from Facebook photos.
-- Reservation terms: whether tables can be reserved, and the private room's size, fee or minimum order.
+- Reservation terms: the private room's size, fee or minimum order.
 - Event food: what is offered, and the minimum number of guests.
 
 ## Brand Commitments

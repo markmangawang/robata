@@ -49,9 +49,20 @@ for (const { slug, layout } of documents) {
 	});
 }
 
+test("links to menu sections land on one", () => {
+	const nodes = documents.flatMap(({ layout }) => walk(layout.root));
+	const ids = nodes.map(({ htmlId }) => htmlId).filter(Boolean);
+	assert.equal(new Set(ids).size, ids.length, "duplicate ids");
+	for (const { props } of nodes) {
+		const anchor = props?.href?.match(/^(?:\/menu)?#(.+)/)?.[1];
+		if (anchor) assert.ok(ids.includes(anchor), props.href);
+	}
+});
+
 test("every dish has a name and a price in pesos", () => {
 	const items = [...MENU.flatMap(({ lists }) => lists.flatMap(([, list]) => list)), ...PLATTERS];
 	assert.equal(items.length, 131);
 	for (const { title, price } of items) assert.match(`${title} ${price}`, /^\S.* ₱[\d,]+$/);
 	assert.equal(fromPrice("Skewers"), "From ₱155");
+	assert.equal(fromPrice("Steaks"), "From ₱400 for 100 g");
 });

@@ -49,6 +49,8 @@ EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in
 - **Button**: red. `is-secondary` outlines it on light grounds, `is-on-dark` on black and red.
 - **Sign** (`sign_component`): one per section at most. Decorative, so always `aria-hidden`.
 - **Photo** (`image_wrapper` + `image_cover`): 4:5, or `is-landscape` 4:3, `is-square` 1:1.
+- **Action bar** (`action-bar_component`): phones only, in the Footer part. Menu, Call, Messenger and
+  Directions stay under the thumb. The footer keeps 65px free for it.
 - **Price list**: EmVB's Price list element, styled in site.css.
 
 ## site.css

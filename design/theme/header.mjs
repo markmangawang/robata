@@ -19,10 +19,11 @@ export const header = (ctx) => ({
 						]),
 						el("menu", "nav_menu", { direction: "row", label: "Main" }, menuItems()),
 						button(`Call ${CONTACT.phone.label}`, CONTACT.phone.href, "button nav_call"),
-						button("Menu", undefined, "button is-secondary nav_menu-button", {}, {
+						// An icon, because "Menu" on a restaurant site means the food.
+						button("", undefined, "button is-secondary nav_menu-button", { iconId: "menu", iconSize: "lg" }, {
 							htmlId: "nav-menu-button",
 							editorLabel: "Open navigation",
-							attributes: [{ name: "aria-label", value: "Open navigation menu" }],
+							attributes: [{ name: "aria-label", value: "Open navigation" }],
 						}),
 					]),
 				]),

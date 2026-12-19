@@ -7,6 +7,13 @@ html {
 	scroll-padding-top: 9rem;
 }
 
+/* The phone action bar must not cover what has keyboard focus. */
+@media (max-width: 767px) {
+	html {
+		scroll-padding-bottom: 5rem;
+	}
+}
+
 body {
 	display: flex;
 	flex-direction: column;

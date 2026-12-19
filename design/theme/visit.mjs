@@ -7,10 +7,16 @@ export const visitDetails = (level = 3) =>
 		flex("visit_row", [
 			heading(level, "Opening hours", "heading-style-h4"),
 			...HOURS.map(({ label, time }) => flex("visit_hours", [text(label), text(time, "text-style-price")])),
+			// Until Robata confirms its hours.
+			text("Call ahead to confirm today’s hours.", "text-size-small text-color-secondary"),
 		]),
 		flex("visit_row", [
 			heading(level, "Phone", "heading-style-h4"),
 			link(CONTACT.phone.label, CONTACT.phone.href, "text-style-link"),
+		]),
+		flex("visit_row", [
+			heading(level, "Reservations", "heading-style-h4"),
+			text("Reserve a table or the private room by phone or Messenger."),
 		]),
 	]);
 
@@ -22,7 +28,7 @@ export const visitSection = (ctx) => ({
 	on: [],
 	layout: layout("visit-section", [
 		section("visit", [
-			grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
+			grid("layout_grid", { columns: 2, columnsMobile: 1 }, [
 				photo(ctx.image("robata-counter.webp", "Row of wooden stools along the concrete counter, facing the open kitchen"), "is-landscape"),
 				flex("content_component", [
 					flex("section-header_component", [

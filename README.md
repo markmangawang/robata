@@ -39,9 +39,10 @@ Everything on the pages is edited in the admin, not in code.
 | Platters | Pages VisualBuilder > Platters, and the short list on Home |
 | Address, hours, phone | Pages VisualBuilder > Visit, and Theme Builder > Footer and Section: Visit |
 | Header and phone menu | Theme Builder > Header, Mobile menu |
+| Phone action bar | Theme Builder > Footer |
 | Colours, fonts, sizes | EmVB > Site styles (see [DESIGN.md](DESIGN.md)) |
 
-Prices and hours also appear as "From ₱…" on Home and in the search data
+Prices and hours also appear on Home (the opening and the "From ₱…" lines) and in the search data
 ([design/content/business.mjs](design/content/business.mjs)). Change them there as well.
 
 ## Folders

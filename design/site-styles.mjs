@@ -95,7 +95,7 @@ const display = (id, lineHeight) => ({
 	textTransform: "uppercase",
 });
 const TYPE = {
-	h1: display("heading-01", 1.04),
+	h1: display("heading-01", 1.14),
 	h2: display("heading-02", 1.08),
 	h3: display("heading-03", 1.15),
 	h4: { fontFamily: ff("body"), fontSize: fs("heading-04"), fontWeight: 700, lineHeight: 1.3, textTransform: "none" },
@@ -192,7 +192,7 @@ const components = [
 		marginLeft: "auto",
 		paddingTop: px(10),
 		paddingBottom: px(10),
-		...padX("04"),
+		...padX("03"),
 	}, { hiddenOn: ["desktop", "laptop", "tablet"] }),
 	cls("nav_panel", stack("06")),
 	cls("nav_panel-menu", { ...TYPE.h3, ...stack("04"), alignItems: "flex-start" }),
@@ -243,13 +243,47 @@ const components = [
 	cls("visit_hours", row("05", { justifyContent: "space-between", width: pct(100) })),
 
 	// Footer
-	cls("footer_component", { backgroundColor: c("surface-inverse"), color: c("text-inverse") }),
+	cls("footer_component", { backgroundColor: c("surface-inverse"), color: c("text-inverse") }, {
+		// Room for the action bar.
+		devices: { mobile: { paddingBottom: px(65) } },
+	}),
 	cls("footer_layout", { gap: sp("07") }),
 	cls("footer_column", stack("03", { alignItems: "flex-start" })),
 	cls("footer_link", { color: c("text-inverse-muted"), textDecoration: "none", ...ease }, {
 		states: { hover: { color: c("text-inverse") } },
 	}),
 	cls("footer_bottom", { ...line("Top", "border-inverse"), ...padY("05") }),
+
+	// Phone action bar
+	cls("action-bar_component", {
+		...row("01", { flexWrap: "nowrap", alignItems: "stretch" }),
+		position: "fixed",
+		bottom: px(0),
+		left: px(0),
+		right: px(0),
+		zIndex: 40,
+		backgroundColor: c("surface"),
+		color: c("text-primary"),
+		...line("Top"),
+	}, { hiddenOn: ["desktop", "laptop", "tablet"] }),
+	cls("action-bar_link", {
+		...stack("01", { alignItems: "center", justifyContent: "center" }),
+		flexGrow: 1,
+		flexBasis: px(0),
+		minHeight: px(48),
+		paddingTop: px(8),
+		paddingBottom: px(8),
+		fontSize: fs("small"),
+		fontWeight: 700,
+		lineHeight: 1.2,
+		paddingLeft: px(0),
+		paddingRight: px(0),
+		borderWidth: px(0),
+		borderRadius: px(0),
+		color: c("text-primary"),
+		textDecoration: "none",
+	}),
+	cls("dishes_more", row("05", { flexWrap: "wrap", marginTop: sp("06") })),
 
 	// Style guide
 	cls("swatch_item", stack("02", { minWidth: px(0) })),

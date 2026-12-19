@@ -277,8 +277,11 @@ export const PLATTERS = [
 	{ title: "Angus Beef Ribs Platter", price: "₱1,450" },
 ];
 
-/** The lowest price in one list of the menu, for "from ₱155" lines that cannot go stale here. */
+/** The lowest price in one list of the menu, with its weight when it is sold by weight. */
 export const fromPrice = (listTitle) => {
 	const items = MENU.flatMap(({ lists }) => lists).find(([title]) => title === listTitle)[1];
-	return `From ₱${Math.min(...items.map(({ price }) => Number(price.slice(1))))}`;
+	const amount = ({ price }) => Number(price.slice(1));
+	const cheapest = items.reduce((low, item) => (amount(item) < amount(low) ? item : low));
+	const weight = /^\d+ g$/.test(cheapest.description ?? "") ? ` for ${cheapest.description}` : "";
+	return `From ${cheapest.price}${weight}`;
 };

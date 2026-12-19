@@ -19,6 +19,7 @@ export const HOURS = [
 	{ label: "Monday to Friday", time: "11 AM to 8 PM", days: WEEKDAYS, opens: "11:00", closes: "20:00" },
 	{ label: "Saturday and Sunday", time: "11 AM to 9 PM", days: ["Saturday", "Sunday"], opens: "11:00", closes: "21:00" },
 ];
+export const HOURS_LINE = HOURS.map(({ label, time }) => `${label}, ${time}`).join(". ");
 
 export const CONTACT = {
 	phone: { label: "0947-382-3747", href: "tel:+639473823747" },
@@ -30,6 +31,7 @@ export const CONTACT = {
 	messenger: { label: "Messenger", href: "https://m.me/robatakidapawan" },
 };
 
-export const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-	`Robata Kidapawan, ${ADDRESS.street}, ${ADDRESS.city}`,
-)}`;
+const PLACE = encodeURIComponent(`Robata Kidapawan, ${ADDRESS.street}, ${ADDRESS.city}`);
+/** Starts a route from where the visitor is. */
+export const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${PLACE}`;
+export const MAP = `https://www.google.com/maps/search/?api=1&query=${PLACE}`;
