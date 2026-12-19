@@ -1,0 +1,25 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Robata Kidapawan",
+		"description": "Schema and settings. The pages are EmVB pages: npm run design:push"
+	},
+	"settings": {
+		"title": "Robata Kidapawan",
+		"tagline": "Japanese robata grill and izakaya on Quezon Boulevard, Kidapawan City."
+	},
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "content", "label": "Content", "type": "portableText", "searchable": true }
+			]
+		}
+	]
+}
