@@ -6,7 +6,7 @@ See it rendered at `/style-guide` (hidden from search engines).
 ## Idea
 
 Robata means fireside. The site is the grill at night: charcoal grounds, letters that heat up like
-coals, and Robata's own photo of beef over flames, cut out so it burns in front of the name. Japanese
+coals, and Robata's own photo of beef over flames, cut out so it burns behind the name. Japanese
 headings run downwards in Mincho, in the colour of embers. The logo keeps its white card and red frame.
 Corners are square and photos overlap the edges of sections.
 
@@ -55,7 +55,7 @@ EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in
 - **Photo** (`image_wrapper` + `image_cover`): 4:5, or `is-landscape` 4:3, `is-square` 1:1.
 - **Action bar** (`action-bar_component`): phones only, in the Footer part: Menu, Platters, Branches.
   The footer keeps 65px free for it.
-- **Hero** (`hero_*`): the giant name, the fire cutout over it, then the h1.
+- **Hero** (`hero_*`): the giant name in front of the fire cutout, then the h1. The letters end paler than the flames so the name reads clearly, and the photo shows faintly through them.
 - **Fireside** (`fireside_*`): two photos that overlap the next section.
 - **Counter** (`counter_*`): dishes in one row. They pass sideways on a computer; visitors swipe on a phone.
 - **Branch card** (`branch_*`): on Home and the food pages, from the "Section: Branches" theme part.

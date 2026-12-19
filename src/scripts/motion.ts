@@ -39,6 +39,14 @@ function sparks(hero: HTMLElement) {
 }
 all(".emvb-k-hero-component").forEach(sparks);
 
+// A faint copy of the photo over ROBATA: the letters turn see-through only where the photo is.
+for (const fire of all(".emvb-k-hero-fire")) {
+	const veil = fire.cloneNode(true) as HTMLElement;
+	veil.classList.add("is-veil");
+	veil.ariaHidden = "true";
+	fire.after(veil);
+}
+
 gsap.matchMedia().add({ wide: "(min-width: 1025px)", any: "all" }, ({ conditions }) => {
 	const wide = conditions?.wide;
 
@@ -64,7 +72,7 @@ gsap.matchMedia().add({ wide: "(min-width: 1025px)", any: "all" }, ({ conditions
 				ease: "power2.inOut",
 			}, 0)
 			// From its own corner, where the photo ends.
-			.to(fire, { scale: 1.42, transformOrigin: "100% 78%", duration: 0.9 }, 0.05)
+			.to([fire, ...hero.querySelectorAll(".is-veil")], { scale: 1.42, transformOrigin: "100% 78%", duration: 0.9 }, 0.05)
 			.to(sign, { opacity: 1, duration: 0.2 }, 0.2)
 			.to(sign, { x: () => innerWidth * 0.09 - sign.offsetLeft, y: () => -innerHeight * 0.08, scale: 3.2, transformOrigin: "0 100%", duration: 0.7, ease: "power1.inOut" }, 0.2)
 			.to(word, { autoAlpha: 0, duration: 0.08 }, 0.76)

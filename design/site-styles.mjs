@@ -185,7 +185,7 @@ const components = [
 	cls("nav_panel", stack("06")),
 	cls("nav_panel-menu", { ...TYPE.h3, ...stack("04"), alignItems: "flex-start" }),
 
-	// Home hero: ROBATA heats up behind the beef and the flames (site.css, src/scripts/motion.ts).
+	// Home hero: ROBATA heats up in front of the beef and the flames (site.css, src/scripts/motion.ts).
 	cls("hero_component", { position: "relative" }),
 	cls("hero_word", { ...TYPE.h1, lineHeight: 1, whiteSpace: "nowrap" }),
 	cls("hero_fire", {}),
