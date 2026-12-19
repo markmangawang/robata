@@ -15,9 +15,15 @@ export default defineConfig({
 	adapter: node({
 		mode: "standalone",
 	}),
+	build: { inlineStylesheets: "always" },
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
+		// Only this site's own uploads may be resized.
+		remotePatterns: ["http://localhost", process.env.EMDASH_SITE_URL].filter(Boolean).map((url) => ({
+			hostname: new URL(url).hostname,
+			pathname: "/_emdash/api/media/file/**",
+		})),
 	},
 	// The homepage is the EmVB page with the slug "home".
 	redirects: { "/home": "/" },

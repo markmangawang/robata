@@ -1,15 +1,16 @@
 ---
 import { decodeSlug, getEmDashEntry } from "emdash";
-import { EmVBPage, resolveEmVBPage } from "@perkyzz/emvb/astro";
+import { EmVBPage } from "@perkyzz/emvb/astro";
 import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
 import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
 import PageView from "../components/PageView.astro";
+import { emvbPage } from "../utils/emvb-page";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
 
 // EmVB pages win over the site's own pages with the same slug.
-const emvb = await resolveEmVBPage(Astro);
+const emvb = await emvbPage(Astro);
 const found = emvb ? null : await getEmDashEntry("pages", slug);
 if (found?.error) throw found.error;
 if (!emvb && !found?.entry) return Astro.rewrite("/404");

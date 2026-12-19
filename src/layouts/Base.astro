@@ -16,6 +16,8 @@ import { EmVBWidgetRuntimes } from "@perkyzz/emvb/astro/widgets";
 import { markCurrentLinks } from "../utils/current-links";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 import { siteOrigin } from "../utils/site-url";
+// In the page itself, so the first paint waits for no second request.
+import siteCss from "../../public/styles/site.css?raw";
 
 type Props = {
 	title: string;
@@ -50,6 +52,9 @@ const theme = await resolveThemeParts(Astro, themeCtx, translations ? { translat
 const personalized = /\bprivate\b/.test(Astro.response.headers.get("Cache-Control") ?? "");
 if (Astro.cache?.enabled && !personalized) Astro.cache.set(settings.cacheHint);
 
+// The Latin files of the site's fonts, fetched early so the headline does not jump.
+const fonts = new Set([...theme.css.matchAll(/url\("([^"]+)"\)[^}]*U\+0000-00FF/g)].map(([, url]) => url));
+
 const { siteTitle, siteTagline } = resolveStarterSiteIdentity(settings.data);
 const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
 
@@ -69,16 +74,17 @@ const pageCtx = createPublicPageContext({
 ---
 
 <!doctype html>
-<html lang="en" dir={dir ?? theme.dir}>
+<html lang="en" data-motion dir={dir ?? theme.dir}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="theme-color" content="#141211" />
+		<meta name="theme-color" content="#181513" />
 		<title>{fullTitle}</title>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<EmDashHead page={pageCtx} />
 		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
-		<link rel="stylesheet" href="/styles/site.css" />
+		{[...fonts].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+		<style is:inline set:html={siteCss} />
 		{theme.css && <style set:html={theme.css} />}
 	</head>
 	<body>
@@ -100,6 +106,15 @@ const pageCtx = createPublicPageContext({
 		{theme.needsMenuRuntime && <EmVBMenuRuntime />}
 		<EmVBWidgetRuntimes names={theme.runtimes} />
 
+		{/* Loads a page when a visitor points at its link, so it opens at once. */}
+		<script is:inline type="speculationrules" set:html={JSON.stringify({
+			prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/_emdash/*" } }] }, eagerness: "moderate" }],
+		})} />
+		<script>
+			const start = () => matchMedia("(prefers-reduced-motion: reduce)").matches || import("../scripts/motion");
+			if (document.readyState === "complete") start();
+			else addEventListener("load", start, { once: true });
+		</script>
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>
