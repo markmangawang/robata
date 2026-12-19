@@ -12,6 +12,7 @@
  */
 import { readFile, readdir } from "node:fs/promises";
 import { EmDashClient } from "emdash/client";
+import { ALT } from "./content/photos.mjs";
 import { PAGES, PARTS } from "./index.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
 
@@ -50,7 +51,7 @@ async function pushMedia() {
 	const folder = new URL("./media/", import.meta.url);
 	for (const name of await readdir(folder)) {
 		if (items.has(name) || name.startsWith(".")) continue;
-		items.set(name, await client.mediaUpload(await readFile(new URL(name, folder)), name));
+		items.set(name, await client.mediaUpload(await readFile(new URL(name, folder)), name, { alt: ALT[name] }));
 		log("uploaded", name);
 	}
 	return items;
@@ -73,7 +74,7 @@ async function pushStyles() {
 async function pushDesign() {
 	const partIds = new Map();
 	const ctx = {
-		image: (name, alt) => {
+		image: (name, alt = ALT[name]) => {
 			const item = media.get(name);
 			if (!item) throw new Error(`design/media/${name} is missing`);
 			return { src: mediaUrl(item), alt, mediaId: item.id, width: item.width, height: item.height };

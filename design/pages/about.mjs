@@ -15,12 +15,12 @@ export const about = (ctx) => ({
 					heading(1, "About Robata"),
 					text("A modern Japanese izakaya by Chef Alexander Sebastian, in Kidapawan City, Davao City and General Santos City.", "text-size-lead"),
 				], { style: { alignSelf: "center" } }),
-				photo({ ...ctx.image("robata-chef-alexander.webp", "Chef Alexander Sebastian, left, smiling with a cook in the Robata kitchen"), priority: true }),
+				photo({ ...ctx.image("robata-chef-alexander.webp"), priority: true }),
 			]),
 		], { padding: "padding-section-medium" }),
 		section("grill", [
 			grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
-				photo(ctx.image("robata-torch-grill.webp", "Cook finishing ribs with a torch over the grill")),
+				photo(ctx.image("robata-torch-grill.webp")),
 				flex("content_component", [
 					sign("炉端焼き", "is-large"),
 					heading(2, "What robata means"),
@@ -39,9 +39,9 @@ export const about = (ctx) => ({
 				]),
 			]),
 			grid("gallery_list", { columns: 3, columnsMobile: 1 }, [
-				photo(ctx.image("robata-cocktail.webp", "Pink cocktail with a foam top in a coupe glass")),
-				photo(ctx.image("robata-whisky.webp", "Bottles of Japanese whisky on a lit shelf")),
-				photo(ctx.image("robata-private-room.webp", "Long wooden table set for a group in the private room")),
+				photo(ctx.image("robata-cocktail.webp")),
+				photo(ctx.image("robata-whisky.webp")),
+				photo(ctx.image("robata-private-room.webp")),
 			]),
 		]),
 		el("part-ref", "", { partId: ctx.part("section-branches") }, []),

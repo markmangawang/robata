@@ -12,7 +12,7 @@ const group = (ctx, { id, title, japanese, photo: picture, lists }) =>
 	grid("menu_group layout_grid", { columns: 3, columnsTablet: 1 }, [
 		flex("menu_heading", [
 			flex("menu_title", [sign(japanese), heading(2, title)]),
-			picture && photo(ctx.image(`${picture[0]}.webp`, picture[1]), "is-landscape"),
+			picture && photo(ctx.image(picture), "is-landscape"),
 		]),
 		grid("menu_lists", { columns: 2, columnsMobile: 1 }, lists.map(([name, items]) =>
 			flex("price-list_group", [

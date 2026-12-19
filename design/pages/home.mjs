@@ -10,7 +10,7 @@ const hero = (ctx) =>
 			// The picture of the name. The heading below says it to search engines and screen readers.
 			text("Robata", "hero_word", { attributes: [{ name: "aria-hidden", value: "true" }], editorLabel: "Giant ROBATA" }),
 			box("hero_fire", [
-				el("image", "hero_image", { ...ctx.image("robata-fire.webp", "Marbled beef held in tongs over the flames of the grill"), priority: true }),
+				el("image", "hero_image", { ...ctx.image("robata-fire.webp"), priority: true }),
 			]),
 			sign("炉端焼き", "hero_sign"),
 			box("padding-global", [
@@ -39,8 +39,8 @@ const fireside = (ctx) =>
 				text("In Kidapawan a long counter faces the open kitchen. Take a stool and you sit in front of the cooks.", "text-size-lead text-color-secondary"),
 				button("Read about Robata", "/about", "button is-secondary"),
 			]),
-			photo(ctx.image("robata-torch-grill.webp", "Cook finishing ribs with a torch over the grill"), "fireside_photo"),
-			photo(ctx.image("robata-chef-alexander.webp", "Chef Alexander Sebastian, left, smiling with a cook in the Robata kitchen"), "fireside_photo-small"),
+			photo(ctx.image("robata-torch-grill.webp"), "fireside_photo"),
+			photo(ctx.image("robata-chef-alexander.webp"), "fireside_photo-small"),
 		]),
 	]);
 
@@ -53,7 +53,7 @@ const dish = (title, list, japanese, href, picture) =>
 	]);
 
 const counter = (ctx) => {
-	const framed = (name, alt) => photo(ctx.image(`robata-${name}.webp`, alt));
+	const framed = (name) => photo(ctx.image(`robata-${name}.webp`));
 	return el("container", "section_counter background-color-surface", { tag: "section" }, [
 		box("counter_component", [
 			flex("counter_track", [
@@ -63,12 +63,12 @@ const counter = (ctx) => {
 					button("See all dishes and prices", "/menu", "button is-secondary"),
 				]),
 				flex("counter_list", [
-					dish("Skewers", "Skewers", "串焼き", "/menu#skewers", framed("skewers", "Glazed skewers with sesame seeds and spring onion")),
+					dish("Skewers", "Skewers", "串焼き", "/menu#skewers", framed("skewers")),
 					dish("Ramen", "Ramen", "ラーメン", "/menu#ramen",
-						box("image_wrapper", [el("image", "counter_cutout", ctx.image("robata-ramen-cutout.webp", "Hand lowering sliced beef into a bowl of ramen with enoki mushrooms and nori"))], { style: { overflow: "visible" } })),
-					dish("Sushi", "Sushi", "寿司", "/menu#sushi", framed("nigiri", "Salmon and tuna nigiri topped with wasabi")),
-					dish("Steaks", "Steaks", "ステーキ", "/menu#steaks", framed("steak", "Sliced medium-rare steak on a board")),
-					dish("Sliders & bao", "Sliders and bao", "バオ", "/menu#sliders-and-bao", framed("bao", "Fried bao bun branded with the Robata logo, in a bamboo steamer")),
+						box("image_wrapper", [el("image", "counter_cutout", ctx.image("robata-ramen-cutout.webp"))], { style: { overflow: "visible" } })),
+					dish("Sushi", "Sushi", "寿司", "/menu#sushi", framed("nigiri")),
+					dish("Steaks", "Steaks", "ステーキ", "/menu#steaks", framed("steak")),
+					dish("Sliders & bao", "Sliders and bao", "バオ", "/menu#sliders-and-bao", framed("bao")),
 				]),
 				flex("counter_more", [
 					text("Also on the menu"),
@@ -83,7 +83,7 @@ const counter = (ctx) => {
 const platters = (ctx) =>
 	section("platters", [
 		grid("layout_grid", { columns: 2, columnsMobile: 1 }, [
-			photo(ctx.image("robata-sushi-platter.webp", "Box filled with rows of assorted sushi rolls")),
+			photo(ctx.image("robata-sushi-platter.webp")),
 			flex("content_component", [
 				heading(2, "Party platters to take home"),
 				priceList("Party platters", PLATTERS.map(({ title, price }) => ({ title, price }))),
@@ -99,7 +99,7 @@ const room = (ctx) =>
 	el("container", "section_room", { tag: "section" }, [
 		box("room_component", [
 			box("room_media", [
-				el("image", "image_cover", ctx.image("robata-private-room.webp", "Long wooden table set for a group in the private room"), undefined, { style: { objectPosition: "bottom" } }),
+				el("image", "image_cover", ctx.image("robata-private-room.webp"), undefined, { style: { objectPosition: "bottom" } }),
 			]),
 			box("padding-global", [
 				box("container-large", [

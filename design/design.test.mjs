@@ -1,15 +1,16 @@
 /** Checks the design against EmVB's own schemas, which refuse unknown keys, before it is pushed. */
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { createServer } from "vite";
 import { MENU, PLATTERS, fromPrice } from "./content/menu.mjs";
+import { ALT } from "./content/photos.mjs";
 import { PAGES, PARTS } from "./index.mjs";
 import { CLASS_NAMES, siteStyles } from "./site-styles.mjs";
 import { classId } from "./lib/nodes.mjs";
 
 const ctx = {
-	image: (name, alt) => {
+	image: (name, alt = ALT[name]) => {
 		assert.ok(existsSync(new URL(`./media/${name}`, import.meta.url)), `design/media/${name} is missing`);
 		return { src: `/media/${name}`, alt, mediaId: "id", width: 10, height: 10 };
 	},
@@ -48,6 +49,15 @@ for (const { slug, layout } of documents) {
 		assert.deepEqual([...new Set(unknown)], []);
 	});
 }
+
+test("every photo says what it shows", () => {
+	const files = readdirSync(new URL("./media/", import.meta.url)).filter((name) => !name.startsWith("."));
+	assert.deepEqual(Object.keys(ALT).sort(), files.sort());
+	for (const [name, alt] of Object.entries(ALT)) assert.match(alt, /^(?!(image|photo|picture) of)[A-Z].{15,124}$/i, name);
+	for (const { type, props } of documents.flatMap(({ layout }) => walk(layout.root))) {
+		if (type === "image") assert.ok(props.alt, props.src);
+	}
+});
 
 test("links to menu sections land on one", () => {
 	const nodes = documents.flatMap(({ layout }) => walk(layout.root));

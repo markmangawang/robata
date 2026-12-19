@@ -19,7 +19,7 @@ export const MENU = [
 		title: "Salads & Starters",
 		nav: "Starters",
 		japanese: "サラダ・前菜",
-		photo: ["robata-scallops", "Grilled scallops with melted cheese and spring onion on a black plate"],
+		photo: "robata-scallops.webp",
 		lists: [
 			["Salads", list(`
 				Robata Signature Kani Salad | 215
@@ -47,7 +47,7 @@ export const MENU = [
 		id: "skewers",
 		title: "Skewers",
 		japanese: "串焼き",
-		photo: ["robata-skewers", "Glazed skewers with sesame seeds and spring onion"],
+		photo: "robata-skewers.webp",
 		lists: [
 			["Skewers", list(`
 				Chicken Thigh Skewers | 155 | With steamed rice
@@ -63,7 +63,7 @@ export const MENU = [
 		title: "Sushi, Nigiri & Sashimi",
 		nav: "Sushi",
 		japanese: "寿司・刺身",
-		photo: ["robata-nigiri", "Salmon and tuna nigiri topped with wasabi"],
+		photo: "robata-nigiri.webp",
 		lists: [
 			["Sushi", list(`
 				Futo Maki | 165
@@ -96,7 +96,7 @@ export const MENU = [
 		id: "ramen",
 		title: "Ramen",
 		japanese: "ラーメン",
-		photo: ["robata-wagyu-ramen", "Ramen with sliced beef, enoki mushrooms and spring onion"],
+		photo: "robata-wagyu-ramen.webp",
 		lists: [
 			["Ramen", list(`
 				Pork Ramen | 295
@@ -128,7 +128,7 @@ export const MENU = [
 		id: "mains",
 		title: "Mains",
 		japanese: "メイン",
-		photo: ["robata-short-ribs", "Glazed short ribs with sesame seeds and herbs"],
+		photo: "robata-short-ribs.webp",
 		lists: [
 			["Mains", list(`
 				Chicken Karaage | 225
@@ -152,7 +152,7 @@ export const MENU = [
 		title: "Steaks & Sliders",
 		nav: "Steaks",
 		japanese: "ステーキ",
-		photo: ["robata-steak", "Sliced medium-rare steak on a wooden board with sauces"],
+		photo: "robata-steak.webp",
 		lists: [
 			["Steaks", list(`
 				USDA Angus Beef Fillet Mignon | 910 | 200 g
@@ -176,7 +176,7 @@ export const MENU = [
 		id: "drinks",
 		title: "Drinks",
 		japanese: "飲み物",
-		photo: ["robata-cocktail", "Pink cocktail with a white foam top in a coupe glass"],
+		photo: "robata-cocktail.webp",
 		lists: [
 			["Cocktails", list(`
 				Passionfruit Mojito | 215

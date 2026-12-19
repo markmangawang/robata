@@ -35,7 +35,7 @@ export const footer = (ctx) => ({
 					box("padding-section-medium", [
 						grid("footer_layout", { columns: 5, columnsTablet: 2, columnsMobile: 1 }, [
 							flex("footer_column", [
-								el("image", "nav_logo", { ...ctx.image("robata-logo.webp", "Robata by Chef Alexander Sebastian"), href: "/" }),
+								el("image", "nav_logo", { ...ctx.image("robata-logo.webp"), href: "/" }),
 								...[["Menu and prices", "/menu"], ["Party platters", "/platters"], ["About Robata", "/about"]].map(([label, href]) =>
 									link(label, href, "footer_link")),
 							]),

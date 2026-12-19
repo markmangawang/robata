@@ -49,7 +49,7 @@ the search data ([design/content/business.mjs](design/content/business.mjs)). Ch
 
 ```
 design/            The design as code
-  content/         Business facts, menu and platters
+  content/         Business facts, menu and platters, alt text of the photos
   lib/             Builders for EmVB elements
   media/           Photos and logo
   pages/           One file per page

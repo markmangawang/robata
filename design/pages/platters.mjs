@@ -20,7 +20,7 @@ export const platters = (ctx) => ({
 						button("Order on Messenger", KIDAPAWAN.messenger.href, "button is-secondary"),
 					]),
 				], { style: { alignSelf: "center" } }),
-				photo({ ...ctx.image("robata-sushi-platter.webp", "Box filled with rows of assorted sushi rolls"), priority: true }, "is-square"),
+				photo({ ...ctx.image("robata-sushi-platter.webp"), priority: true }, "is-square"),
 			]),
 		], { padding: "padding-section-medium" }),
 		section("platter-list", [
@@ -34,7 +34,7 @@ export const platters = (ctx) => ({
 		], { extra: { classes: ["section-platter-list", "background-color-surface"] } }),
 		section("catering", [
 			grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
-				photo(ctx.image("robata-catering.webp", "Buffet table with tempura, fried chicken and trays of sushi"), "is-landscape"),
+				photo(ctx.image("robata-catering.webp"), "is-landscape"),
 				flex("content_component", [
 					heading(2, "Food for larger events"),
 					text("Robata has set out full tables of sushi, tempura and sliders for events. Send the date and the number of guests, and ask what is possible.", "text-size-lead"),

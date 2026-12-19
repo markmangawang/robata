@@ -20,7 +20,7 @@ const branchPage = (branch, { seo, lead, image, more }) => (ctx) => ({
 						button("Message on Messenger", branch.messenger.href, "button is-secondary"),
 					]),
 				], { style: { alignSelf: "center" } }),
-				photo({ ...ctx.image(...image), priority: true }),
+				photo({ ...ctx.image(image), priority: true }),
 			]),
 		], { padding: "padding-section-medium" }),
 		section("details", [
@@ -46,10 +46,10 @@ export const kidapawan = branchPage(KIDAPAWAN, {
 		description: "Robata Kidapawan on Quezon Boulevard, Poblacion: skewers, steaks, ramen and sushi, with a private room. Open daily from 11 AM. Call 0947-382-3747.",
 	},
 	lead: "Japanese restaurant on Quezon Boulevard, with a long counter in front of the open kitchen and a private room for groups.",
-	image: ["robata-counter.webp", "Row of wooden stools along the concrete counter, facing the open kitchen"],
+	image: "robata-counter.webp",
 	more: (ctx) => [
 		heading(2, "The private room"),
-		photo(ctx.image("robata-private-room.webp", "Long wooden table set for a group in the private room"), "is-landscape"),
+		photo(ctx.image("robata-private-room.webp"), "is-landscape"),
 		text("To reserve a table or the private room, call or send the date, time and number of guests on Messenger."),
 	],
 });
@@ -59,7 +59,7 @@ const otherBranch = (branch, { picture, ...options }) => branchPage(branch, {
 	...options,
 	more: (ctx) => [
 		heading(2, "Ask for the menu"),
-		photo(ctx.image(...picture), "is-landscape"),
+		photo(ctx.image(picture), "is-landscape"),
 		text("The menu on this site is Kidapawan’s. Ask this branch for its own dishes and prices by phone or Messenger."),
 	],
 });
@@ -70,8 +70,8 @@ export const azuela = otherBranch(AZUELA, {
 		description: "Robata at G Center, Azuela Cove, Lanang, Davao City: Japanese grill, sushi and ramen by Chef Alexander Sebastian. Open daily, 11 AM to 9 PM. Call 0981-097-1375.",
 	},
 	lead: "Japanese izakaya on the ground floor of G Center, Azuela Cove, in Lanang. Dine in, takeout and curbside pickup.",
-	image: ["robata-davao-spread.webp", "Ramen, grilled skewers on a small charcoal grill, and a bao branded with the Robata logo"],
-	picture: ["robata-davao-dining.webp", "Fried chicken on a tabletop grill in the Davao dining room, in front of a terracotta wall"],
+	image: "robata-davao-spread.webp",
+	picture: "robata-davao-dining.webp",
 });
 
 export const tulip = otherBranch(TULIP, {
@@ -80,8 +80,8 @@ export const tulip = otherBranch(TULIP, {
 		description: "Robata at The Compound, Tulip Drive, Matina, Davao City: modern Japanese izakaya by Chef Alexander Sebastian. Call 0945-630-5494 or send a message.",
 	},
 	lead: "Modern Japanese izakaya at The Compound on Villa-Abrille Drive, also called Tulip Drive, in Matina.",
-	image: ["robata-davao-grill.webp", "Tongs turning charred meat on the grill"],
-	picture: ["robata-nigiri.webp", "Salmon and tuna nigiri topped with wasabi"],
+	image: "robata-davao-grill.webp",
+	picture: "robata-nigiri.webp",
 });
 
 export const gensan = otherBranch(GENSAN, {
@@ -90,6 +90,6 @@ export const gensan = otherBranch(GENSAN, {
 		description: "Robata Gensan at SM City General Santos: Japanese grill, sushi and ramen by Chef Alexander Sebastian. Open daily, 11 AM to 9 PM. Call 0948-931-6222.",
 	},
 	lead: "Japanese izakaya at SM City General Santos. Dine in, takeout and curbside pickup.",
-	image: ["robata-short-ribs.webp", "Grilled short ribs with garlic, spring onion and a dipping sauce"],
-	picture: ["robata-scallops.webp", "Grilled scallops with melted cheese and spring onion on a black plate"],
+	image: "robata-short-ribs.webp",
+	picture: "robata-scallops.webp",
 });
