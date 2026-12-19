@@ -20,7 +20,7 @@ export const styleGuide = () => ({
 			]),
 		], { padding: "padding-section-medium" }),
 		block("Colours", [
-			grid("dishes_list", { columns: 4, columnsTablet: 3, columnsMobile: 2 }, COLORS.map(({ id, name, value }) =>
+			grid("gallery_list", { columns: 4, columnsTablet: 3, columnsMobile: 2 }, COLORS.map(({ id, name, value }) =>
 				flex("swatch_item", [
 					// The line of text keeps the editor from writing "Drop elements here" in the swatch.
 					box("swatch_color", [], { style: { backgroundColor: { var: id } } }),
@@ -38,18 +38,15 @@ export const styleGuide = () => ({
 			text(`Sizes in pixels, small to large screens: ${FONT_SIZES.map(({ name, value, fluid }) => `${name} ${fluid ? `${fluid.min} to ${fluid.max}` : value.value * 16}`).join(", ")}.`, "text-size-small"),
 		]),
 		block("Spacing", SPACINGS.map(({ id, name, value, fluid }) =>
-			flex("visit_hours", [
+			flex("branch_hours", [
 				text(`${name}: ${fluid ? `${fluid.min} to ${fluid.max}` : value.value * 16}px`),
 				box("", [], { style: { width: { var: id, from: "spacing" }, height: { value: 16, unit: "px" }, backgroundColor: { var: "brand-red" } } }),
 			]))),
 		block("Buttons", [
 			flex("button-group", [button("button", "#"), button("button is-secondary", "#", "button is-secondary")]),
-			flex("button-group background-color-sumi", [button("button is-on-dark", "#", "button is-on-dark")], {
-				style: { paddingTop: { var: "spacing-05", from: "spacing" }, paddingBottom: { var: "spacing-05", from: "spacing" }, paddingLeft: { var: "spacing-05", from: "spacing" } },
-			}),
 		]),
 		block("Sign and price list", [
-			grid("layout_grid", { columns: 2, columnsMobile: 1 }, [flex("content_component", [sign("炉端焼き")]), priceList("Example", MENU[1].lists[0][1])]),
+			grid("layout_grid", { columns: 2, columnsMobile: 1 }, [flex("content_component", [sign("炉端焼き"), sign("炉端焼き", "is-large")]), priceList("Example", MENU[1].lists[0][1])]),
 		]),
 	]),
 });

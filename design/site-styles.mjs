@@ -1,7 +1,7 @@
 /**
  * Robata design system, published to EmVB's Site styles. DESIGN.md explains it.
  *
- * Colours and the red frame come from Robata's logo and menus; concrete grey comes from the room.
+ * Red comes from Robata's logo, charcoal and ember from its grill.
  * Class names are Client-First.
  */
 import { classId } from "./lib/nodes.mjs";
@@ -20,16 +20,12 @@ const size = (id, name, min, max = min) => ({
 });
 
 export const COLORS = [
-	color("background", "Background / Concrete", "#ECEBE8"),
-	color("surface", "Surface / White", "#FFFFFF"),
-	color("surface-inverse", "Surface / Sumi", "#141211"),
-	color("surface-inverse-raised", "Surface / Sumi raised", "#231F1D"),
-	color("border", "Border", "#C9C6C0"),
-	color("border-inverse", "Border / On dark", "#47413D"),
-	color("text-primary", "Text / Primary", "#141211"),
-	color("text-secondary", "Text / Secondary", "#55504B"),
-	color("text-inverse", "Text / On dark", "#FFFFFF"),
-	color("text-inverse-muted", "Text / On dark, muted", "#C4BEB8"),
+	color("background", "Background / Charcoal", "#181513"),
+	color("surface", "Surface / Raised", "#26211E"),
+	color("border", "Border", "#4A423C"),
+	color("text-primary", "Text / Primary", "#F6F1EA"),
+	color("text-secondary", "Text / Secondary", "#BDB3A8"),
+	color("ember", "Brand / Ember", "#E0A063"),
 	color("brand-red", "Brand / Red", "#D3161B"),
 	color("brand-red-dark", "Brand / Red hover", "#A80F14"),
 ];
@@ -53,11 +49,11 @@ export const SPACINGS = [
 
 /** Downloaded by EmDash from Google Fonts and served from this site. */
 export const FONTS = [
-	{ id: "heading", name: "Antonio", family: "Antonio", fallback: "'Arial Narrow', sans-serif", faces: [700] },
-	{ id: "body", name: "Archivo", family: "Archivo", fallback: "'Helvetica Neue', Arial, sans-serif", faces: [400, 500, 700] },
+	{ id: "heading", name: "Antonio", family: "Antonio", fallback: "'Antonio Stand-in', 'Arial Narrow', sans-serif", faces: [700] },
+	{ id: "body", name: "Archivo", family: "Archivo", fallback: "'Helvetica Neue', Arial, sans-serif", faces: [400, 700] },
 ];
-/** Japanese type uses the visitor's own system fonts: a web font for it weighs megabytes. */
-const JAPANESE = "'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif";
+/** Served from public/fonts, cut down to the characters in use (site.css). */
+const JAPANESE = "'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif";
 
 // ---------- References ----------
 
@@ -67,7 +63,7 @@ const fs = (id) => ({ var: id, from: "fontSize" });
 const ff = (id) => ({ var: id, from: "font" });
 const px = (value) => ({ value, unit: "px" });
 const pct = (value) => ({ value, unit: "%" });
-const ch = (value) => ({ value, unit: "ch" });
+const em = (value) => ({ value, unit: "em" });
 const rem = (value) => ({ value, unit: "rem" });
 
 const padY = (step) => ({ paddingTop: sp(step), paddingBottom: sp(step) });
@@ -118,13 +114,12 @@ const utilities = [
 	cls("heading-style-h2", TYPE.h2),
 	cls("heading-style-h3", TYPE.h3),
 	cls("heading-style-h4", TYPE.h4),
-	cls("text-size-lead", { fontSize: fs("lead"), lineHeight: 1.5, maxWidth: ch(46) }),
+	cls("text-size-lead", { fontSize: fs("lead"), lineHeight: 1.5, maxWidth: em(26.4) }),
 	cls("text-size-small", { fontSize: fs("small"), lineHeight: 1.5 }),
 	cls("text-color-secondary", { color: c("text-secondary") }),
-	cls("text-color-inverse-muted", { color: c("text-inverse-muted") }),
 	cls("text-style-price", { fontWeight: 700, whiteSpace: "nowrap" }),
 	cls("text-style-link", { color: c("text-primary"), fontWeight: 700, textDecoration: "underline", ...ease }, {
-		states: { hover: { color: c("brand-red") } },
+		states: { hover: { color: c("ember") } },
 	}),
 	cls("button", {
 		...TYPE.body,
@@ -136,7 +131,7 @@ const utilities = [
 		justifyContent: "center",
 		textAlign: "center",
 		backgroundColor: c("brand-red"),
-		color: c("text-inverse"),
+		color: c("text-primary"),
 		borderWidth: px(2),
 		borderStyle: "solid",
 		borderColor: c("brand-red"),
@@ -146,15 +141,11 @@ const utilities = [
 		...ease,
 	}, { states: { hover: { backgroundColor: c("brand-red-dark"), borderColor: c("brand-red-dark") } } }),
 	cls("is-secondary", { backgroundColor: "#00000000", borderColor: c("text-primary"), color: c("text-primary") }, {
-		states: { hover: { backgroundColor: c("text-primary"), borderColor: c("text-primary"), color: c("text-inverse") } },
-	}),
-	cls("is-on-dark", { backgroundColor: "#00000000", borderColor: c("text-inverse"), color: c("text-inverse") }, {
-		states: { hover: { backgroundColor: c("text-inverse"), borderColor: c("text-inverse"), color: c("text-primary") } },
+		states: { hover: { backgroundColor: c("text-primary"), borderColor: c("text-primary"), color: c("background") } },
 	}),
 	cls("button-group", row("04", { flexWrap: "wrap" })),
-	cls("background-color-white", { backgroundColor: c("surface") }),
-	cls("background-color-sumi", { backgroundColor: c("surface-inverse"), color: c("text-inverse") }),
-	cls("background-color-red", { backgroundColor: c("brand-red"), color: c("text-inverse") }),
+	cls("background-color-surface", { backgroundColor: c("surface") }),
+	cls("background-color-red", { backgroundColor: c("brand-red") }),
 	cls("image_wrapper", { position: "relative", overflow: "hidden", width: pct(100), aspectRatio: "4/5" }),
 	cls("image_cover", { width: pct(100), height: pct(100), objectFit: "cover" }),
 	cls("is-landscape", { aspectRatio: "4/3" }),
@@ -162,32 +153,29 @@ const utilities = [
 ];
 
 const components = [
-	// The logo's red frame around Japanese text. site.css turns the text vertical and pads it.
+	// Japanese headings, brushed downwards. site.css turns the text vertical.
 	cls("sign_component", {
 		fontFamily: JAPANESE,
-		fontSize: fs("heading-04"),
-		fontWeight: 700,
-		lineHeight: 1,
+		fontSize: fs("heading-03"),
+		fontWeight: 600,
+		lineHeight: 1.1,
 		letterSpacing: { value: 0.12, unit: "em" },
 		flexShrink: 0,
 		alignSelf: "flex-start",
-		color: c("text-primary"),
-		backgroundColor: c("surface"),
-		borderWidth: px(4),
-		borderStyle: "solid",
-		borderColor: c("brand-red"),
+		color: c("ember"),
 	}),
+	cls("is-large", { fontSize: fs("heading-01") }),
 	cls("section-header_component", row("05", { alignItems: "flex-start", flexWrap: "nowrap", marginBottom: sp("07") })),
 	cls("section-header_content", stack("05", { alignItems: "flex-start", minWidth: px(0) })),
 	cls("content_component", stack("05", { alignItems: "flex-start", minWidth: px(0) })),
 
 	// Navigation
-	cls("nav_component", { backgroundColor: c("surface"), ...line("Bottom") }),
+	cls("nav_component", {}),
 	cls("nav_layout", row("05", { minHeight: px(80), flexWrap: "nowrap" }), { devices: { mobile: { minHeight: px(68) } } }),
 	cls("nav_brand", { flexShrink: 0 }),
 	cls("nav_logo", { width: px(138), height: "auto" }, { devices: { mobile: { width: px(116) } } }),
-	cls("nav_menu", { fontWeight: 500, gap: sp("05"), marginLeft: "auto" }, { hiddenOn: ["mobile"] }),
-	cls("nav_call", { whiteSpace: "nowrap", flexShrink: 0, paddingTop: px(11), paddingBottom: px(11) }, { hiddenOn: ["mobile"] }),
+	cls("nav_menu", { fontWeight: 700, gap: sp("05"), marginLeft: "auto" }, { hiddenOn: ["mobile"] }),
+	cls("nav_branch", { paddingTop: px(9), paddingBottom: px(9), ...padX("04"), borderWidth: px(1) }, { hiddenOn: ["mobile"] }),
 	cls("nav_menu-button", {
 		marginLeft: "auto",
 		paddingTop: px(10),
@@ -197,24 +185,44 @@ const components = [
 	cls("nav_panel", stack("06")),
 	cls("nav_panel-menu", { ...TYPE.h3, ...stack("04"), alignItems: "flex-start" }),
 
-	// Home hero: words on sumi, the fire beside them to the edge of the window (site.css).
-	cls("hero_component", { gap: sp("07"), alignItems: "stretch" }, { devices: { tablet: { gap: px(0) } } }),
-	cls("hero_content", stack("05", {
-		alignItems: "flex-start",
-		justifyContent: "center",
-		...padY("08"),
-		minWidth: px(0),
-	})),
-	cls("hero_media", { position: "relative", minHeight: rem(30) }, { devices: { mobile: { minHeight: rem(23) } } }),
-	cls("hero_sign", { position: "absolute", top: sp("08"), left: px(-30), zIndex: 1 }, {
-		devices: { tablet: { left: sp("04"), top: sp("04") } },
-	}),
+	// Home hero: ROBATA heats up behind the beef and the flames (site.css, src/scripts/motion.ts).
+	cls("hero_component", { position: "relative" }),
+	cls("hero_word", { ...TYPE.h1, lineHeight: 1, whiteSpace: "nowrap" }),
+	cls("hero_fire", {}),
+	cls("hero_image", { width: pct(100), height: "auto" }),
+	cls("hero_sign", {}),
+	cls("hero_content", stack("05", { position: "relative", zIndex: 2, alignItems: "flex-start", minWidth: px(0) })),
 
-	// Dish categories on the homepage: one large card, four small ones.
-	cls("dishes_list", { gap: sp("05") }, { devices: { mobile: { gap: sp("04") } } }),
-	cls("dishes_item", stack("03", { color: c("text-primary"), textDecoration: "none", minWidth: px(0) })),
-	cls("is-feature", { gridColumnSpan: 2, gridRowSpan: 2 }, { devices: { tablet: { gridRowSpan: 1 } } }),
-	cls("dishes_meta", stack("01", { alignItems: "flex-start" })),
+	// What robata means: photos overlap each other and the next section.
+	cls("fireside_component", { position: "relative" }),
+	cls("fireside_content", stack("05", { alignItems: "flex-start", minWidth: px(0) })),
+	cls("fireside_photo", {}),
+	cls("fireside_photo-small", {}),
+
+	// Dishes on the counter: they pass sideways while the page scrolls.
+	cls("counter_component", stack("06", { justifyContent: "center" })),
+	cls("counter_track", { ...row("08", { alignItems: "center", flexWrap: "nowrap" }) }, {
+		devices: { tablet: stack("06", { alignItems: "stretch" }) },
+	}),
+	cls("counter_intro", stack("05", { alignItems: "flex-start", flexShrink: 0 })),
+	cls("counter_list", row("08", { alignItems: "flex-start", flexWrap: "nowrap", flexShrink: 0 }), {
+		devices: { tablet: { gap: sp("04") } },
+	}),
+	cls("counter_item", stack("03", { position: "relative", flexShrink: 0, color: c("text-primary"), textDecoration: "none" })),
+	cls("counter_sign", { position: "absolute", top: px(0), left: pct(100), zIndex: 1, paddingLeft: sp("03") }, {
+		devices: { tablet: { left: "auto", right: sp("03"), top: sp("03") } },
+	}),
+	cls("counter_cutout", { width: pct(100), height: pct(100), objectFit: "contain", objectPosition: "bottom" }),
+	cls("counter_more", stack("03", { alignItems: "flex-start", flexShrink: 0 })),
+	cls("counter_link", { ...TYPE.h2, color: c("text-primary"), textDecoration: "none", ...ease }, {
+		states: { hover: { color: c("ember") } },
+		devices: { tablet: { fontSize: fs("heading-03") } },
+	}),
+	cls("text-style-statement", { ...TYPE.h2, lineHeight: 1.16 }),
+	cls("room_component", { position: "relative" }),
+	cls("room_media", { position: "absolute", top: px(0), right: px(0), bottom: px(0), left: px(0) }),
+	cls("room_content", stack("05", { position: "relative", zIndex: 1, alignItems: "flex-start", maxWidth: rem(34) })),
+	cls("gallery_list", { gap: sp("05") }),
 
 	// Price lists
 	cls("price-list_component", { gap: sp("04") }),
@@ -222,10 +230,10 @@ const components = [
 	cls("price-list_heading", { ...TYPE.h3, paddingBottom: sp("03"), ...line("Bottom", "brand-red", 4) }),
 
 	// Menu page
-	cls("menu-nav_component", { backgroundColor: c("surface"), ...line("Bottom") }),
+	cls("menu-nav_component", { backgroundColor: c("background"), ...line("Bottom") }),
 	cls("menu-nav_list", row("05", { flexWrap: "nowrap", overflowX: "auto" })),
-	cls("menu-nav_link", { ...padY("04"), color: c("text-primary"), fontWeight: 500, whiteSpace: "nowrap", textDecoration: "none", ...ease }, {
-		states: { hover: { color: c("brand-red") } },
+	cls("menu-nav_link", { ...padY("04"), color: c("text-primary"), fontWeight: 700, whiteSpace: "nowrap", textDecoration: "none", ...ease }, {
+		states: { hover: { color: c("ember") } },
 	}),
 	cls("menu_group", { ...padY("08"), ...line("Bottom") }),
 	cls("menu_heading", stack("05", { alignItems: "stretch", minWidth: px(0) })),
@@ -238,21 +246,23 @@ const components = [
 	// Antonio has no peso sign, so large prices are set in the body font.
 	cls("platter_price", { ...TYPE.h4, textAlign: "right" }, { devices: { tablet: { textAlign: "left" } } }),
 
-	// Visit
-	cls("visit_row", stack("01", { ...padY("04"), ...line("Bottom"), alignItems: "flex-start", width: pct(100) })),
-	cls("visit_hours", row("05", { justifyContent: "space-between", width: pct(100) })),
+	// Branches
+	cls("branch_item", stack("05", { position: "relative", alignItems: "stretch", minWidth: px(0), ...padY("06"), ...line("Top", "ember") })),
+	cls("branch_heading", row("04", { alignItems: "flex-start", justifyContent: "space-between", flexWrap: "nowrap" })),
+	cls("branch_row", stack("01", { ...padY("04"), ...line("Bottom"), alignItems: "flex-start", width: pct(100) })),
+	cls("branch_hours", row("05", { justifyContent: "space-between", width: pct(100) })),
 
 	// Footer
-	cls("footer_component", { backgroundColor: c("surface-inverse"), color: c("text-inverse") }, {
+	cls("footer_component", { backgroundColor: "#0F0D0C" }, {
 		// Room for the action bar.
 		devices: { mobile: { paddingBottom: px(65) } },
 	}),
 	cls("footer_layout", { gap: sp("07") }),
 	cls("footer_column", stack("03", { alignItems: "flex-start" })),
-	cls("footer_link", { color: c("text-inverse-muted"), textDecoration: "none", ...ease }, {
-		states: { hover: { color: c("text-inverse") } },
+	cls("footer_link", { color: c("text-secondary"), textDecoration: "none", ...ease }, {
+		states: { hover: { color: c("text-primary") } },
 	}),
-	cls("footer_bottom", { ...line("Top", "border-inverse"), ...padY("05") }),
+	cls("footer_bottom", { ...line("Top", "border"), ...padY("05") }),
 
 	// Phone action bar
 	cls("action-bar_component", {
@@ -283,7 +293,6 @@ const components = [
 		color: c("text-primary"),
 		textDecoration: "none",
 	}),
-	cls("dishes_more", row("05", { flexWrap: "wrap", marginTop: sp("06") })),
 
 	// Style guide
 	cls("swatch_item", stack("02", { minWidth: px(0) })),

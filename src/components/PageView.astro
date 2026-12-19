@@ -6,7 +6,7 @@ import { EmVBPage, type resolveEmVBPage } from "@perkyzz/emvb/astro";
 import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
 import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
 import Base from "../layouts/Base.astro";
-import { jsonLdText, restaurantJsonLd } from "../utils/restaurant";
+import { jsonLdText, pageJsonLd } from "../utils/restaurant";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 import { publicPath, siteOrigin } from "../utils/site-url";
 
@@ -24,8 +24,7 @@ const entry = (emvb?.entry ?? page) as Page;
 const origin = siteOrigin(Astro.url);
 const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
 const seo = getSeoMeta(entry, { siteTitle, siteUrl: origin, path: publicPath(Astro.url) });
-// Name, address, hours and menu link for search engines.
-const jsonLd = isFront || slug === "visit" ? jsonLdText(restaurantJsonLd(origin)) : undefined;
+const jsonLd = jsonLdText(pageJsonLd(origin, slug, entry.data.title, seo.ogImage));
 ---
 
 <Base

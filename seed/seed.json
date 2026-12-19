@@ -6,8 +6,8 @@
 		"description": "Schema and settings. The pages are EmVB pages: npm run design:push"
 	},
 	"settings": {
-		"title": "Robata Kidapawan",
-		"tagline": "Japanese robata grill and izakaya on Quezon Boulevard, Kidapawan City."
+		"title": "Robata",
+		"tagline": "Japanese grill and izakaya by Chef Alexander Sebastian, in Kidapawan, Davao and General Santos."
 	},
 	"collections": [
 		{

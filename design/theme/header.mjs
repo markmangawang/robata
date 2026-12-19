@@ -1,8 +1,8 @@
-import { CONTACT } from "../content/business.mjs";
+import { BRANCHES } from "../content/business.mjs";
 import { box, button, el, flex, heading, layout } from "../lib/nodes.mjs";
 
-const PAGES = [["Menu", "/menu"], ["Platters", "/platters"], ["About", "/about"], ["Visit", "/visit"]];
-const menuItems = () => PAGES.map(([text, href]) => el("menu-item", "", { text, href }, []));
+const PAGES = [["Menu", "/menu"], ["Platters", "/platters"], ["About", "/about"]];
+const menuItems = (pages) => pages.map(([text, href]) => el("menu-item", "", { text, href }, []));
 
 export const header = (ctx) => ({
 	title: "Header",
@@ -15,10 +15,10 @@ export const header = (ctx) => ({
 				box("container-large", [
 					flex("nav_layout", [
 						box("nav_brand", [
-							el("image", "nav_logo", { ...ctx.image("robata-logo.png", "Robata, home"), href: "/", priority: true }),
+							el("image", "nav_logo", { ...ctx.image("robata-logo.webp", "Robata, home"), href: "/", priority: true }),
 						]),
-						el("menu", "nav_menu", { direction: "row", label: "Main" }, menuItems()),
-						button(`Call ${CONTACT.phone.label}`, CONTACT.phone.href, "button nav_call"),
+						el("menu", "nav_menu", { direction: "row", label: "Main" }, menuItems(PAGES)),
+						button("Branches", "/#branches", "button is-secondary nav_branch"),
 						// An icon, because "Menu" on a restaurant site means the food.
 						button("", undefined, "button is-secondary nav_menu-button", { iconId: "menu", iconSize: "lg" }, {
 							htmlId: "nav-menu-button",
@@ -49,10 +49,8 @@ export const mobileMenu = () => ({
 			// Also the name screen readers announce for the panel.
 			heading(2, "Robata", "heading-style-h4"),
 			el("menu", "nav_panel-menu", { direction: "column", label: "Main" }, [
-				el("menu-item", "", { text: "Home", href: "/" }, []),
-				...menuItems(),
+				...menuItems([["Home", "/"], ...PAGES, ...BRANCHES.map(({ name, href }) => [name, href])]),
 			]),
-			button(`Call ${CONTACT.phone.label}`, CONTACT.phone.href),
 		]),
 	]),
 });

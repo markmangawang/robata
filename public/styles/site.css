@@ -1,9 +1,31 @@
 /*
  * What EmVB's editor has no setting for. Colours, sizes and spacing come from EmVB > Site styles.
+ * Rules that replace an EmVB default start with .emvb-root, to outweigh it.
  * The same file is loaded in the EmVB canvas (canvasStyles in astro.config.mjs).
  */
 
+/* As narrow and as tall as Antonio, so headlines keep their lines while it loads. */
+@font-face {
+	font-family: "Antonio Stand-in";
+	src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+	size-adjust: 66%;
+	ascent-override: 175%;
+	descent-override: 21%;
+}
+
+/*
+ * Kana and the characters in use, 34 KB instead of 1.4 MB (licence: public/fonts/OFL.txt).
+ * shortcut: other kanji fall back to the visitor's own Mincho; cut the font again when adding some.
+ */
+@font-face {
+	font-family: "Shippori Mincho";
+	font-weight: 600;
+	font-display: swap;
+	src: url("/fonts/shippori-mincho-600.woff2") format("woff2");
+}
+
 html {
+	color-scheme: dark;
 	scroll-padding-top: 9rem;
 }
 
@@ -19,7 +41,8 @@ body {
 	flex-direction: column;
 	min-height: 100vh;
 	margin: 0;
-	background: #ecebe8;
+	background: #181513 url("/patterns/charcoal.webp");
+	color: #f6f1ea;
 }
 
 main {
@@ -36,6 +59,11 @@ main {
 	-webkit-font-smoothing: antialiased;
 }
 
+/* The charcoal of the page shows through every part. */
+body .emvb-root {
+	background: none;
+}
+
 .emvb-root :is(h1, h2, h3) {
 	text-wrap: balance;
 }
@@ -50,7 +78,7 @@ main {
 	top: -5rem;
 	z-index: 100;
 	padding: 0.75rem 1.25rem;
-	background: #141211;
+	background: #d3161b;
 	color: #fff;
 }
 
@@ -58,11 +86,11 @@ main {
 	top: 1rem;
 }
 
-/* Two rings, so the focus shows on white, black and red alike. */
+/* Two rings, so the focus shows on charcoal, red and photos alike. */
 :is(.emvb-root, .emvb-popup) :is(a, button, summary, [tabindex]):focus-visible {
-	outline: 3px solid #141211;
+	outline: 3px solid #fff;
 	outline-offset: 2px;
-	box-shadow: 0 0 0 2px #fff;
+	box-shadow: 0 0 0 2px #181513;
 }
 
 /* Text links: a comfortable tap area without moving the layout. */
@@ -72,46 +100,65 @@ main {
 	margin-block: -0.5rem;
 }
 
-/* ---------- Signs: Japanese text set vertically ---------- */
+/* ---------- Japanese headings, written downwards ---------- */
 
 .emvb-root .emvb-k-sign-component {
 	writing-mode: vertical-rl;
 	text-orientation: upright;
 	white-space: nowrap;
-	/* Here because EmVB writes side paddings as inline-start/end, which are top and bottom in vertical text. */
-	padding: var(--emvb-s-spacing-03) var(--emvb-s-spacing-02);
 }
 
-.emvb-root .emvb-k-hero-sign .emvb-k-sign-component {
-	font-size: var(--emvb-fs-heading-03);
+.emvb-root .emvb-k-branch-heading .emvb-k-sign-component {
+	font-size: var(--emvb-fs-heading-04);
+}
+
+/* Out of the row, so long names do not push one card's lines below its neighbour's. */
+@media (min-width: 1025px) {
+	.emvb-root .emvb-k-branch-heading .emvb-k-sign-component {
+		position: absolute;
+		right: 0;
+	}
+
+	.emvb-root .emvb-k-branch-heading + .emvb-k-text-size-lead {
+		max-width: calc(100% - 3rem);
+	}
+}
+
+/* On small screens the dish's name lies on its photo. */
+@media (max-width: 1024px) {
+	.emvb-root .emvb-k-counter-sign .emvb-k-sign-component {
+		padding: 0.5rem 0.3rem;
+		background: #181513;
+	}
 }
 
 /* ---------- Photos ---------- */
 
-.emvb-k-image-wrapper :is(picture, a) {
-	display: block;
-	width: 100%;
-	height: 100%;
+.emvb-k-image-wrapper > picture {
+	display: contents;
 }
 
-.emvb-k-image-cover {
-	transition: transform var(--ease-photo);
+.emvb-k-counter-item .emvb-k-image-cover {
+	transition: scale 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (hover: hover) {
-	a:hover .emvb-k-image-cover {
-		transform: scale(1.03);
+	.emvb-k-counter-item:hover .emvb-k-image-cover {
+		scale: 1.05;
 	}
 
-	.emvb-k-dishes-item:hover :is(h3, h4) {
-		text-decoration: underline;
-		text-decoration-color: var(--emvb-c-brand-red);
-		text-decoration-thickness: 3px;
-		text-underline-offset: 0.2em;
+	.emvb-k-counter-item:hover h3 {
+		color: var(--emvb-c-ember);
 	}
 }
 
 /* ---------- Header ---------- */
+
+/* --nav: 0 is clear, over the hero's first screen; 1 is solid (motion.ts). */
+.emvb-k-nav-component {
+	background: rgb(24 21 19 / calc(var(--nav, 1) * 100%));
+	border-bottom: 1px solid rgb(74 66 60 / calc(var(--nav, 1) * 100%));
+}
 
 .emvb-root .emvb-k-nav-menu a,
 .emvb-root .emvb-k-nav-panel-menu a {
@@ -128,65 +175,334 @@ main {
 	text-underline-offset: 0.35em;
 }
 
-.emvb-popup__dialog {
-	background: #fff;
-	color: #141211;
+body .emvb-popup__dialog {
+	background: #26211e;
+	color: #f6f1ea;
 }
 
-.emvb-popup .emvb-root {
-	background: none;
-}
-
-.emvb-popup .emvb-popup__close {
+body .emvb-popup .emvb-popup__close {
+	color: inherit;
 	width: 3rem;
 	height: 3rem;
 	border-radius: 0;
 }
 
-/* ---------- Home hero ---------- */
+/* ---------- Home: ROBATA heats up behind the fire ---------- */
 
-/* The photo runs to the top, bottom and right edge of the window. */
-@media (min-width: 1025px) {
-	.emvb-k-section-hero {
-		overflow-x: clip;
+.emvb-root .emvb-k-hero-component {
+	display: flex;
+	flex-direction: column;
+	overflow: clip;
+	padding-bottom: var(--emvb-s-spacing-07);
+	/* The glow of the coals. */
+	background: radial-gradient(60% 45% at 72% 62%, rgb(211 22 27 / 0.28), transparent);
+}
+
+/* Cold charcoal above, embers below: the heat climbs through the letters as the page opens. */
+.emvb-root .emvb-k-hero-word {
+	--size: 36.5vw;
+	font-size: var(--size);
+	line-height: 1.16;
+	text-align: center;
+	color: transparent;
+	background: linear-gradient(#3a322d, #3a322d 30%, #8f1013 48%, #d3161b 62%, #f0562a 84%, #f7a64a) 0 100% / 100% 240% no-repeat;
+	background-clip: text;
+	user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.emvb-root .emvb-k-hero-word {
+		animation: ignite 2.4s cubic-bezier(0.3, 0, 0.2, 1) both;
 	}
 
-	.emvb-k-hero-component {
-		min-height: min(calc(100svh - 81px), 56rem);
-	}
-
-	.emvb-k-hero-media {
-		margin-inline-end: calc(-1 * max(var(--emvb-s-spacing-07), (100vw - 84rem) / 2));
+	@keyframes ignite {
+		from {
+			background-position-y: 0;
+		}
 	}
 }
 
-@media (max-width: 1024px) {
-	.emvb-k-hero-media {
-		margin-inline: calc(-1 * var(--emvb-s-spacing-06));
-	}
+.emvb-root .emvb-k-hero-fire {
+	position: relative;
+	z-index: 1;
+	width: 86vw;
+	margin: -25vw -4vw -18vw auto;
+	pointer-events: none;
 }
 
-@media (max-width: 767px) {
-	.emvb-k-hero-media {
-		margin-inline: calc(-1 * var(--emvb-s-spacing-04));
-	}
+.emvb-root .emvb-k-hero-sign {
+	display: none;
 }
 
-.emvb-k-hero-media > .emvb-k-image-wrapper {
+.emvb-root .emvb-k-hero-content h1 {
+	max-width: 15em;
+	font-size: clamp(1.75rem, 2.7vw, 2.6rem);
+	line-height: 1.16;
+}
+
+/* Sparks (motion.ts). */
+.hero-sparks {
 	position: absolute;
 	inset: 0;
-	aspect-ratio: auto;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
 }
 
-/* ---------- Dishes ---------- */
+/* The grill sinks into the dark of the next section. */
+.emvb-root .emvb-k-hero-component::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	z-index: 1;
+	height: 16%;
+	background: #181513 url("/patterns/charcoal.webp");
+	mask-image: linear-gradient(transparent, #000);
+}
 
-/* The large card is as tall as the two rows beside it. */
 @media (min-width: 1025px) {
-	.emvb-k-dishes-item.emvb-k-is-feature > .emvb-k-image-wrapper {
-		flex: 1;
-		aspect-ratio: auto;
-		min-height: 0;
+	/* Up behind the header. */
+	.emvb-root .emvb-k-section-hero {
+		margin-top: -81px;
 	}
+
+	.emvb-root .emvb-k-hero-component {
+		box-sizing: border-box;
+		justify-content: flex-end;
+		min-height: min(100svh, 75rem);
+		padding: 0 0 2.25rem;
+	}
+
+	.emvb-root .emvb-k-hero-word {
+		/* What the headline and buttons leave of the window, up to the full width. */
+		--size: min(36.5vw, (min(100svh, 75rem) - 24rem) / 1.03);
+		position: absolute;
+		top: 3.5rem;
+		left: var(--emvb-s-spacing-07);
+		line-height: 1.08;
+	}
+
+	.emvb-root .emvb-k-hero-fire {
+		position: absolute;
+		right: 0;
+		bottom: -14svh;
+		width: min(56vw, 84svh);
+		margin: 0;
+	}
+
+	.emvb-root .emvb-k-hero-content {
+		max-width: min(40rem, 42vw);
+	}
+
+	/* Its left edge is the giant word's. */
+	.emvb-root .emvb-k-hero-component .emvb-k-container-large {
+		max-width: none;
+	}
+
+	.emvb-root .emvb-k-hero-sign {
+		display: block;
+		position: absolute;
+		z-index: 2;
+		right: calc(min(56vw, 84svh) + 1vw);
+		bottom: 7svh;
+	}
+}
+
+/* No room for the sign beside the text: it comes with the scroll. */
+@media (min-width: 1025px) and (max-width: 1359px) {
+	.emvb-root .emvb-k-hero-sign {
+		opacity: 0;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	.emvb-root .emvb-k-hero-fire {
+		width: 72vw;
+	}
+}
+
+/* ---------- Home: photos that overlap ---------- */
+
+.emvb-root .emvb-k-fireside-component {
+	display: grid;
+	gap: var(--emvb-s-spacing-06);
+}
+
+.emvb-root .emvb-k-fireside-component > .emvb-k-sign-component {
+	font-size: clamp(3.5rem, 8vw, 8rem);
+}
+
+.emvb-root .emvb-k-fireside-photo-small {
+	width: 62%;
+	margin: -22% 0 0 auto;
+	box-shadow: 0 0 0 0.75rem #181513;
+}
+
+@media (min-width: 1025px) {
+	.emvb-root .emvb-k-fireside-component {
+		grid-template: "photo text sign" auto "photo small small" auto / 6fr 5fr auto;
+		gap: var(--emvb-s-spacing-08) var(--emvb-s-spacing-07);
+		/* The photos run over the edge of the next section. */
+		margin-bottom: calc(-1.6 * var(--emvb-s-spacing-09));
+		z-index: 1;
+	}
+
+	.emvb-root .emvb-k-fireside-component > .emvb-k-sign-component {
+		grid-area: sign;
+	}
+
+	.emvb-root .emvb-k-fireside-content {
+		grid-area: text;
+	}
+
+	.emvb-root .emvb-k-fireside-photo {
+		grid-area: photo;
+		aspect-ratio: auto;
+		width: auto;
+		height: 100%;
+		min-height: 44rem;
+		margin-left: calc((100vw - 100%) / -2);
+		margin-left: max(-1 * var(--emvb-s-spacing-07) - max(0px, (100vw - 84rem) / 2 - var(--emvb-s-spacing-07)), -20rem);
+	}
+
+	.emvb-root .emvb-k-fireside-photo-small {
+		grid-area: small;
+		justify-self: end;
+		width: 72%;
+		aspect-ratio: 5/4;
+		margin: 0;
+		box-shadow: none;
+	}
+
+	.emvb-k-section-counter {
+		padding-top: calc(0.9 * var(--emvb-s-spacing-09));
+	}
+}
+
+/* ---------- Home: dishes on the counter ---------- */
+
+.emvb-k-counter-component {
+	padding-block: var(--emvb-s-spacing-08);
+}
+
+.emvb-k-counter-component {
+	--edge: var(--emvb-s-spacing-04);
+}
+
+.emvb-k-counter-track {
+	padding-inline: var(--edge);
+}
+
+/* Swiped on a phone, with the next dish showing at the edge. */
+.emvb-k-counter-list {
+	margin-inline: calc(-1 * var(--edge));
+	padding-inline: var(--edge);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--edge);
+	scrollbar-width: none;
+}
+
+.emvb-k-counter-item {
+	width: min(76vw, 22rem);
+	scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+	.emvb-k-counter-component {
+		--edge: var(--emvb-s-spacing-06);
+	}
+}
+
+@media (min-width: 1025px) {
+	/* One scroller for the words and the dishes. */
+	.emvb-k-counter-track {
+		overflow-x: auto;
+		padding-inline: max(var(--emvb-s-spacing-07), (100vw - 84rem) / 2);
+	}
+
+	.emvb-k-counter-list {
+		overflow: visible;
+		margin: 0;
+		padding: 0;
+	}
+
+	.emvb-k-counter-intro {
+		width: 34rem;
+	}
+
+	.emvb-k-counter-item {
+		width: min(27vw, 46svh);
+	}
+
+	.emvb-k-counter-item:nth-child(even) {
+		margin-top: 9svh;
+	}
+}
+
+/* The long scenes, only where motion.ts runs: never in the EmVB editor or with reduced motion. */
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	[data-motion] .emvb-k-section-hero {
+		height: 200svh;
+	}
+
+	[data-motion] .emvb-k-section-counter {
+		height: 330svh;
+	}
+
+	[data-motion] .emvb-k-counter-track {
+		scrollbar-width: none;
+	}
+
+	[data-motion] :is(.emvb-k-hero-component, .emvb-k-counter-component) {
+		position: sticky;
+		top: 80px;
+		height: calc(100svh - 80px);
+		min-height: 0;
+		overflow: clip;
+	}
+
+	[data-motion] .emvb-k-hero-component {
+		top: 0;
+		height: 100svh;
+	}
+
+	/* ROBATA shrinks into the logo, so the logo waits for it. */
+	[data-motion]:has(.emvb-k-hero-word) .emvb-k-nav-component {
+		--nav: 0;
+	}
+
+	[data-motion]:has(.emvb-k-hero-word) .emvb-k-nav-brand:not(:focus-within) {
+		opacity: var(--logo, 0);
+	}
+}
+
+/* The lamps in the private room: --light runs from 0 (dark) to 1. */
+.emvb-root .emvb-k-room-component {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: min(100svh, 60rem);
+}
+
+.emvb-root .emvb-k-room-media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(to top, #181513, transparent 60%),
+		linear-gradient(to right, rgb(24 21 19 / 0.8), transparent 60%),
+		rgb(12 10 9 / calc(0.9 * (1 - var(--light, 1))));
+}
+
+.emvb-k-section-platters .emvb-price-list-head {
+	font: 700 var(--emvb-fs-heading-03) / 1.3 var(--emvb-f-heading);
+	text-transform: uppercase;
+}
+
+.emvb-k-section-platters .emvb-price-list-price {
+	font: 700 var(--emvb-fs-heading-04) / 1.3 var(--emvb-f-body);
 }
 
 /* ---------- Price lists ---------- */
@@ -209,11 +525,6 @@ main {
 	font-size: var(--emvb-fs-small);
 	opacity: 1;
 	color: var(--emvb-c-text-secondary);
-}
-
-.emvb-k-background-color-red .emvb-price-list-desc,
-.emvb-k-background-color-sumi .emvb-price-list-desc {
-	color: inherit;
 }
 
 /* ---------- Menu page ---------- */
@@ -241,20 +552,22 @@ main {
 
 .emvb-root .emvb-map-load:hover {
 	background: var(--emvb-c-text-primary);
-	color: var(--emvb-c-text-inverse);
+	color: var(--emvb-c-background);
 }
 
 /* ---------- Seigaiha waves, as on Robata's platter menu ---------- */
 
 .emvb-k-footer-component {
-	background: var(--emvb-c-surface-inverse);
+	overflow-x: clip;
 }
 
 .emvb-k-footer-component::before {
 	content: "";
 	display: block;
+	width: calc(100% + 240px);
 	height: 80px;
-	background: url("/patterns/seigaiha.svg") center top / 80px 40px;
+	background: url("/patterns/seigaiha.svg") 0 0 / 80px 40px;
+	transform: translateX(calc(-240px * var(--wave, 0)));
 }
 
 /* Pages written in the Pages collection, without EmVB. */
@@ -265,12 +578,15 @@ main {
 	font: 1rem/1.6 sans-serif;
 }
 
+/* Pages cross-fade instead of blinking. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.emvb-k-image-cover {
 		transition: none;
-	}
-
-	a:hover .emvb-k-image-cover {
-		transform: none;
 	}
 }

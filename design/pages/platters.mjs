@@ -1,4 +1,4 @@
-import { CONTACT } from "../content/business.mjs";
+import { KIDAPAWAN } from "../content/business.mjs";
 import { PLATTERS } from "../content/menu.mjs";
 import { button, el, flex, grid, heading, layout, photo, section, text } from "../lib/nodes.mjs";
 
@@ -6,7 +6,7 @@ export const platters = (ctx) => ({
 	title: "Platters",
 	slug: "platters",
 	seo: {
-		title: "Party platters",
+		title: "Sushi and party platters in Kidapawan",
 		description: "Sushi, ribs and mixed food platters for parties in Kidapawan City, from ₱1,200. Order by phone or Messenger.",
 	},
 	layout: layout("platters", [
@@ -14,10 +14,10 @@ export const platters = (ctx) => ({
 			grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
 				flex("content_component", [
 					heading(1, "Party platters"),
-					text("Five trays of sushi, ribs and hot food for gatherings at home or at work. Order by phone or Messenger.", "text-size-lead"),
+					text("Five trays of sushi, ribs and hot food for gatherings at home or at work, from the Kidapawan kitchen. Order by phone or Messenger.", "text-size-lead"),
 					flex("button-group", [
-						button(`Call ${CONTACT.phone.label}`, CONTACT.phone.href),
-						button("Order on Messenger", CONTACT.messenger.href, "button is-secondary"),
+						button(`Call ${KIDAPAWAN.phone.label}`, KIDAPAWAN.phone.href),
+						button("Order on Messenger", KIDAPAWAN.messenger.href, "button is-secondary"),
 					]),
 				], { style: { alignSelf: "center" } }),
 				photo({ ...ctx.image("robata-sushi-platter.webp", "Box filled with rows of assorted sushi rolls"), priority: true }, "is-square"),
@@ -31,17 +31,17 @@ export const platters = (ctx) => ({
 					contents ? el("list", "", { items: contents, ordered: false }) : text("One tray of ribs.", "text-color-secondary"),
 					text(price, "platter_price"),
 				])),
-		], { extra: { classes: ["section-platter-list", "background-color-white"] } }),
+		], { extra: { classes: ["section-platter-list", "background-color-surface"] } }),
 		section("catering", [
 			grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
 				photo(ctx.image("robata-catering.webp", "Buffet table with tempura, fried chicken and trays of sushi"), "is-landscape"),
 				flex("content_component", [
 					heading(2, "Food for larger events"),
 					text("Robata has set out full tables of sushi, tempura and sliders for events. Send the date and the number of guests, and ask what is possible.", "text-size-lead"),
-					button("Ask about an event", CONTACT.messenger.href, "button is-on-dark"),
+					button("Ask about an event", KIDAPAWAN.messenger.href, "button is-secondary"),
 				], { style: { alignSelf: "center" } }),
 			]),
-		], { extra: { classes: ["section-catering", "background-color-sumi"] } }),
-		el("part-ref", "", { partId: ctx.part("section-visit") }, []),
+		]),
+		el("part-ref", "", { partId: ctx.part("section-branches") }, []),
 	]),
 });

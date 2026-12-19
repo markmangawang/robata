@@ -87,7 +87,7 @@ async function pushDesign() {
 	}
 	for (const build of PAGES) {
 		const { slug, seo, ...data } = build(ctx);
-		await upsert("emvb_pages", { slug, data }, { image: mediaUrl(media.get("robata-share.jpg")), ...seo });
+		await upsert("emvb_pages", { slug, data }, { image: mediaUrl(media.get("robata-share-fire-grill.jpg")), ...seo });
 	}
 }
 
