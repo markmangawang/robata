@@ -1,0 +1,28 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import { EmVBPage, resolveEmVBPage } from "@perkyzz/emvb/astro";
+import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
+import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import PageView from "../components/PageView.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+// EmVB pages win over the site's own pages with the same slug.
+const emvb = await resolveEmVBPage(Astro);
+const found = emvb ? null : await getEmDashEntry("pages", slug);
+if (found?.error) throw found.error;
+if (!emvb && !found?.entry) return Astro.rewrite("/404");
+
+// EmVB pages read site-wide styles on every request, so only site pages are cached.
+if (found && Astro.cache?.enabled) Astro.cache.set(found.cacheHint);
+---
+
+{emvb?.canvasMode === "blank" ? (
+	<EmVBPage page={emvb} standalone>
+		{emvb.needsTabsRuntime && <EmVBTabsRuntime />}
+		{emvb.needsMenuRuntime && <EmVBMenuRuntime />}
+	</EmVBPage>
+) : (
+	<PageView emvb={emvb} page={found?.entry ?? undefined} slug={slug} />
+)}

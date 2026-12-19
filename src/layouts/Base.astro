@@ -1,0 +1,105 @@
+---
+import { getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import {
+	resolveThemeParts,
+	themeContext404,
+	themeContextFrom,
+	themeContextFront,
+} from "@perkyzz/emvb/astro";
+import { EmVBFloatsRuntime } from "@perkyzz/emvb/astro/floats";
+import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
+import { EmVBPopupsRuntime } from "@perkyzz/emvb/astro/popups";
+import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import { EmVBWidgetRuntimes } from "@perkyzz/emvb/astro/widgets";
+import { markCurrentLinks } from "../utils/current-links";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { siteOrigin } from "../utils/site-url";
+
+type Props = {
+	title: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	/** Pass content reference for plugin page contributions on content pages */
+	content?: { collection: string; id: string; slug?: string | null };
+	/** Which EmVB theme conditions apply: the 404 route or the front page. */
+	is404?: boolean;
+	isFront?: boolean;
+	/** An EmVB page's text direction and translations. */
+	dir?: "ltr" | "rtl" | "auto";
+	translations?: { locale: string; href: string; current: boolean }[];
+	/** Structured data for the head, as JSON-LD text (see src/utils/restaurant.ts). */
+	jsonLd?: string;
+};
+
+const { title, pageTitle, description, image, content, is404, isFront, dir, translations, jsonLd } =
+	Astro.props;
+const settings = await getSiteSettingsWithCacheHint();
+
+const themeCtx = is404
+	? themeContext404(Astro.url.pathname)
+	: isFront
+		? themeContextFront()
+		: themeContextFrom(Astro.url, { content: content ?? null });
+const theme = await resolveThemeParts(Astro, themeCtx, translations ? { translations } : {});
+
+// EmVB marks A/B-tested and visitor-specific responses private: never cache those.
+const personalized = /\bprivate\b/.test(Astro.response.headers.get("Cache-Control") ?? "");
+if (Astro.cache?.enabled && !personalized) Astro.cache.set(settings.cacheHint);
+
+const { siteTitle, siteTagline } = resolveStarterSiteIdentity(settings.data);
+const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	siteUrl: siteOrigin(Astro.url),
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title: fullTitle,
+	pageTitle: pageTitle ?? title,
+	description: description ?? siteTagline,
+	canonical: Astro.props.canonical,
+	image,
+	content,
+	siteName: siteTitle,
+});
+---
+
+<!doctype html>
+<html lang="en" dir={dir ?? theme.dir}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#141211" />
+		<title>{fullTitle}</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<EmDashHead page={pageCtx} />
+		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+		<link rel="stylesheet" href="/styles/site.css" />
+		{theme.css && <style set:html={theme.css} />}
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<EmDashBodyStart page={pageCtx} />
+
+		{theme.header && <Fragment set:html={markCurrentLinks(theme.header.html, Astro.url.pathname)} />}
+
+		<main id="main">
+			{theme.content ? <Fragment set:html={theme.content.html} /> : <slot />}
+		</main>
+
+		{theme.footer && <Fragment set:html={markCurrentLinks(theme.footer.html, Astro.url.pathname)} />}
+		{theme.popups.map((popup) => <Fragment set:html={markCurrentLinks(popup.html, Astro.url.pathname)} />)}
+		{theme.floats.map((float) => <Fragment set:html={float.html} />)}
+		{theme.needsPopupsRuntime && <EmVBPopupsRuntime />}
+		{theme.needsFloatsRuntime && <EmVBFloatsRuntime />}
+		{theme.needsTabsRuntime && <EmVBTabsRuntime />}
+		{theme.needsMenuRuntime && <EmVBMenuRuntime />}
+		<EmVBWidgetRuntimes names={theme.runtimes} />
+
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

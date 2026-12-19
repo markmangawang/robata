@@ -1,0 +1,55 @@
+---
+/** One EmVB page (or a plain page from the Pages collection) inside the site's layout. */
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import { EmVBPage, type resolveEmVBPage } from "@perkyzz/emvb/astro";
+import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
+import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import Base from "../layouts/Base.astro";
+import { jsonLdText, restaurantJsonLd } from "../utils/restaurant";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { publicPath, siteOrigin } from "../utils/site-url";
+
+type Page = NonNullable<Awaited<ReturnType<typeof getEmDashEntry<"pages">>>["entry"]>;
+type Props = {
+	emvb: Awaited<ReturnType<typeof resolveEmVBPage>>;
+	page?: Page;
+	slug: string;
+	isFront?: boolean;
+};
+
+const { emvb, page, slug, isFront } = Astro.props;
+// EmVB types its entry data as unknown; it has the id, title and SEO fields used below.
+const entry = (emvb?.entry ?? page) as Page;
+const origin = siteOrigin(Astro.url);
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const seo = getSeoMeta(entry, { siteTitle, siteUrl: origin, path: publicPath(Astro.url) });
+// Name, address, hours and menu link for search engines.
+const jsonLd = isFront || slug === "visit" ? jsonLdText(restaurantJsonLd(origin)) : undefined;
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	jsonLd={jsonLd}
+	content={{ collection: emvb?.collection ?? "pages", id: entry.data.id, slug }}
+	isFront={isFront}
+	dir={emvb?.dir}
+	translations={emvb?.translations}
+>
+	{emvb && (
+		<EmVBPage page={emvb}>
+			{emvb.needsTabsRuntime && <EmVBTabsRuntime />}
+			{emvb.needsMenuRuntime && <EmVBMenuRuntime />}
+		</EmVBPage>
+	)}
+	{page && (
+		<article class="plain-page">
+			<h1 {...page.edit.title}>{page.data.title}</h1>
+			<PortableText value={page.data.content} />
+		</article>
+	)}
+</Base>

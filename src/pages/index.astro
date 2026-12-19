@@ -1,0 +1,10 @@
+---
+import { resolveEmVBPage } from "@perkyzz/emvb/astro";
+import PageView from "../components/PageView.astro";
+
+// The homepage is the EmVB page with the slug "home": npm run design:push creates it.
+const emvb = await resolveEmVBPage(Astro, { slug: "home" });
+if (!emvb) return Astro.rewrite("/404");
+---
+
+<PageView emvb={emvb} slug="home" isFront />
