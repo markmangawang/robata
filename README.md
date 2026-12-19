@@ -1,7 +1,7 @@
-# Robata Kidapawan
+# Robata
 
-Website of Robata, the Japanese grill and izakaya by Chef Alexander Sebastian on Quezon Boulevard,
-Kidapawan City. Built with [EmDash](https://docs.emdashcms.com) (CMS on Astro) and
+Website of Robata, the Japanese grill and izakaya by Chef Alexander Sebastian, with branches in
+Kidapawan City, Davao City (two) and General Santos City. Built with [EmDash](https://docs.emdashcms.com) (CMS on Astro) and
 [EmVB](https://emvb.dev) (visual page builder). Node, SQLite, local uploads.
 
 ## Run it
@@ -37,13 +37,13 @@ Everything on the pages is edited in the admin, not in code.
 | --- | --- |
 | Dishes and prices | Pages VisualBuilder > Menu, then click a price list |
 | Platters | Pages VisualBuilder > Platters, and the short list on Home |
-| Address, hours, phone | Pages VisualBuilder > Visit, and Theme Builder > Footer and Section: Visit |
+| Address, hours, phone | Pages VisualBuilder > the branch's page, and Theme Builder > Footer and Section: Branches |
 | Header and phone menu | Theme Builder > Header, Mobile menu |
 | Phone action bar | Theme Builder > Footer |
 | Colours, fonts, sizes | EmVB > Site styles (see [DESIGN.md](DESIGN.md)) |
 
-Prices and hours also appear on Home (the opening and the "From ₱…" lines) and in the search data
-([design/content/business.mjs](design/content/business.mjs)). Change them there as well.
+Prices also appear on Home (the opening and the "From ₱…" lines). Hours, addresses and phones also feed
+the search data ([design/content/business.mjs](design/content/business.mjs)). Change them there as well.
 
 ## Folders
 
@@ -53,18 +53,25 @@ design/            The design as code
   lib/             Builders for EmVB elements
   media/           Photos and logo
   pages/           One file per page
-  theme/           Header, footer, mobile menu, visit section, 404
+  theme/           Header, footer, mobile menu, branches section, 404
   site-styles.mjs  Colours, type, spacing and classes
   push.mjs         Publishes all of it through the API
-public/            site.css (only what EmVB cannot do), pattern, favicon
+public/            site.css (only what EmVB cannot do), Mincho font, patterns, favicon
 seed/              EmDash schema
-src/               Astro layout, routes, security headers, search data
+src/               Astro layout, routes, scroll motion (scripts/motion.ts), headers, search data
 ```
 
 ## Before going live
 
 - Confirm the hours, menu and prices with Robata. They come from its Facebook page: the menu from
   July 2026, the platters from December 2026, and hours that Facebook marks as about two years old.
+- Ask Robata for the menus and prices in Davao and General Santos (the site has Kidapawan's), the hours on
+  Tulip Drive, and which phone number General Santos uses: its page and a post disagree.
+- After the launch, add the site to Google Search Console with `/sitemap.xml`, and link each branch's
+  Google Business Profile and Facebook page to its own page here (such as `/kidapawan`).
 - Set `EMDASH_DATA_DIR` to a folder on a persistent volume, and `EMDASH_SITE_URL` to the public address.
+  `EMDASH_SITE_URL` must also be set when you run `npm run build`, or photos are not resized.
+- Let the host or proxy compress `.js` and `.css` files. The site compresses only its pages.
+- Put a CDN in front of `/_image` if you can. Photos are resized on request and may be cached for good.
 - Keep the same `EMDASH_ENCRYPTION_KEY`, and never commit `.env`.
 - Back up `data.db` and `uploads/`. They hold the site and are not in git.

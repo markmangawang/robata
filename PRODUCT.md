@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary: people in and around Kidapawan City deciding where to eat, mostly on a phone. They want to
+Primary: people in and around Kidapawan, Davao and General Santos deciding where to eat, mostly on a phone. They want to
 see the food, the prices, the hours and how to get there.
 
 Secondary: groups and offices planning a celebration, who need party platters, event food or the
@@ -16,7 +16,7 @@ private room.
 
 ## Product Purpose
 
-The website of Robata, a Japanese restaurant on Quezon Boulevard, Kidapawan City. It succeeds when a
+The website of Robata, a Japanese restaurant with branches in Kidapawan City, Davao City (two) and General Santos City. It succeeds when a
 visitor does one of these (no order of importance was given):
 
 - comes to dine in

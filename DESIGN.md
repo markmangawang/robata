@@ -5,31 +5,34 @@ See it rendered at `/style-guide` (hidden from search engines).
 
 ## Idea
 
-Robata's own logo sets the look: black letters in a red frame. The frame comes back as small vertical
-**signs** in Japanese, like the boards outside an izakaya. Concrete grey comes from the room, and the
-seigaiha waves from Robata's platter menu. Corners are square, grounds are flat and photos lead.
+Robata means fireside. The site is the grill at night: charcoal grounds, letters that heat up like
+coals, and Robata's own photo of beef over flames, cut out so it burns in front of the name. Japanese
+headings run downwards in Mincho, in the colour of embers. The logo keeps its white card and red frame.
+Corners are square and photos overlap the edges of sections.
 
 ## Colour
 
 | Variable | Value | Use |
 | --- | --- | --- |
-| `background` | `#ECEBE8` | Concrete, the page ground |
-| `surface` | `#FFFFFF` | White sections, header, signs |
-| `surface-inverse` | `#141211` | Sumi black sections, footer |
-| `brand-red` | `#D3161B` | Main button, sign frame, platter band |
-| `brand-red-dark` | `#A80F14` | Main button, hover |
-| `text-primary`, `text-secondary` | `#141211`, `#55504B` | Text on light |
-| `text-inverse`, `text-inverse-muted` | `#FFFFFF`, `#C4BEB8` | Text on dark |
-| `border`, `border-inverse` | `#C9C6C0`, `#47413D` | Lines |
+| `background` | `#181513` | Charcoal, the page ground, with the texture `public/patterns/charcoal.webp` |
+| `surface` | `#26211E` | Raised sections |
+| `border` | `#4A423C` | Lines |
+| `text-primary`, `text-secondary` | `#F6F1EA`, `#BDB3A8` | Text |
+| `ember` | `#E0A063` | Japanese headings, hovered links |
+| `brand-red`, `brand-red-dark` | `#D3161B`, `#A80F14` | Main button and its hover, platter band. Too dark for text on charcoal |
 
 ## Type
 
-- **Antonio 700**, uppercase: h1, h2, h3. It has no ₱, so never set prices in it.
-- **Archivo 400, 500, 700**: everything else, including prices.
-- **Japanese**: the visitor's system font. EmVB cannot import Japanese web fonts (120 files per weight).
+Four font files, weights included. Do not add a fifth.
+
+- **Antonio 700**, uppercase: h1, h2, h3 and the giant ROBATA. It has no ₱, so never set prices in it.
+- **Archivo 400 and 700**: everything else, including prices.
+- **Shippori Mincho 600**: Japanese only. `public/fonts` holds kana and the kanji in use (34 KB instead
+  of 1.4 MB). Other kanji show in the visitor's own Mincho until the file is cut again.
 
 Sizes grow with the window, from 375 to 1440px: h1 50 to 108, h2 40 to 68, h3 26 to 34, h4 20 to 24,
-lead 18 to 21, body 16 to 17, small 14.
+lead 18 to 21, body 16 to 17, small 14. The giant ROBATA is sized in site.css, from the window's width
+and the height the text leaves. `text-style-statement` sets a sentence at h2 size.
 
 ## Spacing
 
@@ -37,24 +40,49 @@ lead 18 to 21, body 16 to 17, small 14.
 
 ## Class names: Client-First
 
-- Utilities use dashes: `text-size-lead`, `background-color-sumi`.
+- Utilities use dashes: `text-size-lead`, `background-color-surface`.
 - Components use one underscore: `hero_component`, `hero_content`, `menu-nav_link`.
-- Variants start with `is-`: `is-secondary`, `is-on-dark`, `is-landscape`.
+- Variants start with `is-`: `is-secondary`, `is-large`, `is-landscape`.
 - Every section: `section_name` > `padding-global` > `container-large` > `padding-section-*`.
 
 EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in CSS.
 
 ## Components
 
-- **Button**: red. `is-secondary` outlines it on light grounds, `is-on-dark` on black and red.
-- **Sign** (`sign_component`): one per section at most. Decorative, so always `aria-hidden`.
+- **Button**: red. `is-secondary` is an outline.
+- **Sign** (`sign_component`): Japanese, written downwards. `is-large` for a section's own heading.
+  Decorative, so always `aria-hidden`.
 - **Photo** (`image_wrapper` + `image_cover`): 4:5, or `is-landscape` 4:3, `is-square` 1:1.
-- **Action bar** (`action-bar_component`): phones only, in the Footer part. Menu, Call, Messenger and
-  Directions stay under the thumb. The footer keeps 65px free for it.
+- **Action bar** (`action-bar_component`): phones only, in the Footer part: Menu, Platters, Branches.
+  The footer keeps 65px free for it.
+- **Hero** (`hero_*`): the giant name, the fire cutout over it, then the h1.
+- **Fireside** (`fireside_*`): two photos that overlap the next section.
+- **Counter** (`counter_*`): dishes in one row. They pass sideways on a computer; visitors swipe on a phone.
+- **Branch card** (`branch_*`): on Home and the food pages, from the "Section: Branches" theme part.
 - **Price list**: EmVB's Price list element, styled in site.css.
+
+## Motion
+
+[src/scripts/motion.ts](src/scripts/motion.ts) (GSAP, ScrollTrigger, SplitText) finds these classes on any page:
+
+| Class | What happens |
+| --- | --- |
+| `hero_component` | ROBATA shrinks into the logo, the fire grows, sparks rise |
+| `section_counter` | The dishes pass sideways |
+| `text-style-statement` | Words darken one by one, from 50% so they stay readable |
+| `room_media` | The lamps come up |
+| `image_wrapper` | The photo drifts inside its frame (not inside links) |
+| `sign_component` | The characters are written from top to bottom |
+| `footer_component` | The waves drift |
+
+- The letters heat up in CSS, so it starts with the first paint.
+- The finished state is in site.css, so the page is complete without the script. It does not load for
+  visitors who ask for reduced motion, and the EmVB editor shows the plain layout.
+- The long scenes are `position: sticky` with their height set in CSS, so nothing jumps when GSAP starts.
+- Animate only `transform`, `opacity`, `scrollLeft` and the CSS variables `--light`, `--wave`, `--nav`, `--logo`.
 
 ## site.css
 
-Only for what EmVB has no setting for: vertical text, the full-bleed hero photo, hover zoom, focus
-rings, price leaders and the wave pattern. EmVB writes left and right as `inline-start` and
-`inline-end`, which become top and bottom in vertical text, so sign padding is set there too.
+Only for what EmVB has no setting for: vertical text, the hero, the overlapping photos, the counter,
+the scroll scenes, hover zoom, focus rings, price leaders and the wave pattern. It is written into every
+page. EmVB's element rules weigh one class, so a rule that replaces one starts with `.emvb-root`.

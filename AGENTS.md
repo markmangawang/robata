@@ -1,4 +1,4 @@
-Website of Robata Kidapawan: EmDash (a CMS on Astro) with the EmVB visual page builder. See README.md for running and folders, DESIGN.md for the design system.
+Website of Robata (branches in Kidapawan, Davao and General Santos): EmDash (a CMS on Astro) with the EmVB visual page builder. See README.md for running and folders, DESIGN.md for the design system.
 
 ## Commands
 
@@ -52,4 +52,5 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 - Content must stay editable in EmVB. Use `public/styles/site.css` only for what EmVB has no setting for.
 - Class names follow Client-First. EmVB allows at most 100 site classes.
 - Do not invent facts about the restaurant. Facts live in `design/content/`; phone numbers use dashes (0947-382-3747).
+- Four font files at most, weights included.
 - Never commit `.env`, `data.db` or `uploads/`.
