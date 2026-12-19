@@ -227,7 +227,6 @@ const components = [
 	// Price lists
 	cls("price-list_component", { gap: sp("04") }),
 	cls("price-list_group", stack("05", { alignItems: "stretch", minWidth: px(0) })),
-	cls("price-list_heading", { ...TYPE.h3, paddingBottom: sp("03"), ...line("Bottom", "brand-red", 4) }),
 
 	// Menu page
 	cls("menu-nav_component", { backgroundColor: c("background"), ...line("Bottom") }),
