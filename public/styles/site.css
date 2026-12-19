@@ -1,0 +1,269 @@
+/*
+ * What EmVB's editor has no setting for. Colours, sizes and spacing come from EmVB > Site styles.
+ * The same file is loaded in the EmVB canvas (canvasStyles in astro.config.mjs).
+ */
+
+html {
+	scroll-padding-top: 9rem;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	margin: 0;
+	background: #ecebe8;
+}
+
+main {
+	flex: 1;
+}
+
+.emvb-root {
+	--ease-photo: 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+	font-family: var(--emvb-f-body);
+	font-size: var(--emvb-fs-body);
+	line-height: 1.6;
+	color: var(--emvb-c-text-primary);
+	-webkit-font-smoothing: antialiased;
+}
+
+.emvb-root :is(h1, h2, h3) {
+	text-wrap: balance;
+}
+
+.emvb-root img {
+	display: block;
+}
+
+.skip-link {
+	position: absolute;
+	left: 1rem;
+	top: -5rem;
+	z-index: 100;
+	padding: 0.75rem 1.25rem;
+	background: #141211;
+	color: #fff;
+}
+
+.skip-link:focus {
+	top: 1rem;
+}
+
+/* Two rings, so the focus shows on white, black and red alike. */
+:is(.emvb-root, .emvb-popup) :is(a, button, summary, [tabindex]):focus-visible {
+	outline: 3px solid #141211;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px #fff;
+}
+
+/* Text links: a comfortable tap area without moving the layout. */
+.emvb-root a.emvb-link:not(.emvb-k-menu-nav-link) {
+	display: inline-block;
+	padding-block: 0.5rem;
+	margin-block: -0.5rem;
+}
+
+/* ---------- Signs: Japanese text set vertically ---------- */
+
+.emvb-root .emvb-k-sign-component {
+	writing-mode: vertical-rl;
+	text-orientation: upright;
+	white-space: nowrap;
+	/* Here because EmVB writes side paddings as inline-start/end, which are top and bottom in vertical text. */
+	padding: var(--emvb-s-spacing-03) var(--emvb-s-spacing-02);
+}
+
+.emvb-root .emvb-k-hero-sign .emvb-k-sign-component {
+	font-size: var(--emvb-fs-heading-03);
+}
+
+/* ---------- Photos ---------- */
+
+.emvb-k-image-wrapper :is(picture, a) {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.emvb-k-image-cover {
+	transition: transform var(--ease-photo);
+}
+
+@media (hover: hover) {
+	a:hover .emvb-k-image-cover {
+		transform: scale(1.03);
+	}
+
+	.emvb-k-dishes-item:hover :is(h3, h4) {
+		text-decoration: underline;
+		text-decoration-color: var(--emvb-c-brand-red);
+		text-decoration-thickness: 3px;
+		text-underline-offset: 0.2em;
+	}
+}
+
+/* ---------- Header ---------- */
+
+.emvb-root .emvb-k-nav-menu a,
+.emvb-root .emvb-k-nav-panel-menu a {
+	display: block;
+	padding-block: 0.6rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.emvb-root :is(.emvb-k-nav-menu, .emvb-k-nav-panel-menu) a:is(:hover, [aria-current]) {
+	text-decoration: underline;
+	text-decoration-color: var(--emvb-c-brand-red);
+	text-decoration-thickness: 4px;
+	text-underline-offset: 0.35em;
+}
+
+.emvb-popup__dialog {
+	background: #fff;
+	color: #141211;
+}
+
+.emvb-popup .emvb-root {
+	background: none;
+}
+
+.emvb-popup .emvb-popup__close {
+	width: 3rem;
+	height: 3rem;
+	border-radius: 0;
+}
+
+/* ---------- Home hero ---------- */
+
+/* The photo runs to the top, bottom and right edge of the window. */
+@media (min-width: 1025px) {
+	.emvb-k-section-hero {
+		overflow-x: clip;
+	}
+
+	.emvb-k-hero-component {
+		min-height: min(calc(100svh - 81px), 56rem);
+	}
+
+	.emvb-k-hero-media {
+		margin-inline-end: calc(-1 * max(var(--emvb-s-spacing-07), (100vw - 84rem) / 2));
+	}
+}
+
+@media (max-width: 1024px) {
+	.emvb-k-hero-media {
+		margin-inline: calc(-1 * var(--emvb-s-spacing-06));
+	}
+}
+
+@media (max-width: 767px) {
+	.emvb-k-hero-media {
+		margin-inline: calc(-1 * var(--emvb-s-spacing-04));
+	}
+}
+
+.emvb-k-hero-media > .emvb-k-image-wrapper {
+	position: absolute;
+	inset: 0;
+	aspect-ratio: auto;
+}
+
+/* ---------- Dishes ---------- */
+
+/* The large card is as tall as the two rows beside it. */
+@media (min-width: 1025px) {
+	.emvb-k-dishes-item.emvb-k-is-feature > .emvb-k-image-wrapper {
+		flex: 1;
+		aspect-ratio: auto;
+		min-height: 0;
+	}
+}
+
+/* ---------- Price lists ---------- */
+
+.emvb-root .emvb-price-list-head {
+	font-weight: 500;
+}
+
+.emvb-root .emvb-price-list-leader {
+	border-bottom: 1px dotted currentColor;
+}
+
+.emvb-root .emvb-price-list-price {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.emvb-root .emvb-price-list-desc {
+	margin: 0;
+	font-size: var(--emvb-fs-small);
+	opacity: 1;
+	color: var(--emvb-c-text-secondary);
+}
+
+.emvb-k-background-color-red .emvb-price-list-desc,
+.emvb-k-background-color-sumi .emvb-price-list-desc {
+	color: inherit;
+}
+
+/* ---------- Menu page ---------- */
+
+.emvb-k-menu-nav-list {
+	scrollbar-width: none;
+}
+
+/* ---------- Map: loads from Google only after a click ---------- */
+
+.emvb-root .emvb-map-link {
+	display: inline-block;
+	padding-block: 0.5rem;
+	color: inherit;
+	font-weight: 700;
+}
+
+.emvb-root .emvb-map-load {
+	padding: 15px var(--emvb-s-spacing-05);
+	border: 2px solid currentColor;
+	border-radius: 0;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.emvb-root .emvb-map-load:hover {
+	background: var(--emvb-c-text-primary);
+	color: var(--emvb-c-text-inverse);
+}
+
+/* ---------- Seigaiha waves, as on Robata's platter menu ---------- */
+
+.emvb-k-footer-component {
+	background: var(--emvb-c-surface-inverse);
+}
+
+.emvb-k-footer-component::before {
+	content: "";
+	display: block;
+	height: 80px;
+	background: url("/patterns/seigaiha.svg") center top / 80px 40px;
+}
+
+/* Pages written in the Pages collection, without EmVB. */
+.plain-page {
+	max-width: 44rem;
+	margin: 4rem auto;
+	padding-inline: 1rem;
+	font: 1rem/1.6 sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.emvb-k-image-cover {
+		transition: none;
+	}
+
+	a:hover .emvb-k-image-cover {
+		transform: none;
+	}
+}
