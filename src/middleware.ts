@@ -29,7 +29,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		return new Response((await response.text()).replace("/home</loc>", "/</loc>"), response);
 	}
 	// The Node server does not compress. Pages shrink to about a seventh.
-	const zip = response.body && !response.headers.has("Content-Encoding") &&
+	// Not for signed-in people: EmDash adds its toolbar to their pages after this, and needs plain text.
+	const zip = !context.locals.user && response.body && !response.headers.has("Content-Encoding") &&
 		response.headers.get("Content-Type")?.startsWith("text/html") &&
 		context.request.headers.get("Accept-Encoding")?.includes("gzip");
 	if (!zip) return response;
