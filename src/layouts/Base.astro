@@ -83,6 +83,7 @@ const pageCtx = createPublicPageContext({
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<EmDashHead page={pageCtx} />
 		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+		{isFront && <link rel="preload" href="/fonts/robata-mincho-600.woff2" as="font" type="font/woff2" crossorigin />}
 		{[...fonts].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 		<style is:inline set:html={siteCss} />
 		{theme.css && <style set:html={theme.css} />}

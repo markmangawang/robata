@@ -21,7 +21,7 @@
 	font-family: "Shippori Mincho";
 	font-weight: 600;
 	font-display: swap;
-	src: url("/fonts/shippori-mincho-600.woff2") format("woff2");
+	src: url("/fonts/robata-mincho-600.woff2") format("woff2");
 }
 
 html {
@@ -187,7 +187,7 @@ body .emvb-popup .emvb-popup__close {
 	border-radius: 0;
 }
 
-/* ---------- Home: ROBATA heats up in front of the fire ---------- */
+/* ---------- Home: ROBATA lights up in front of the fire ---------- */
 
 .emvb-root .emvb-k-hero-component {
 	display: flex;
@@ -198,17 +198,17 @@ body .emvb-popup .emvb-popup__close {
 	background: radial-gradient(60% 45% at 72% 62%, rgb(211 22 27 / 0.28), transparent);
 }
 
-/* Cold charcoal above, white heat below: it climbs through the letters as the page opens.
-   The letters end paler than the flames behind them, so the name stays easy to read. */
+/* Charcoal above, warm white below: the light climbs through the letters as the page opens. */
 .emvb-root .emvb-k-hero-word {
-	--size: 36.5vw;
+	--size: 34.5vw;
+	padding-top: 0.09em;
 	position: relative;
 	z-index: 1;
 	font-size: var(--size);
 	line-height: 1.16;
 	text-align: center;
 	color: transparent;
-	background: linear-gradient(#3a322d, #3a322d 30%, #8f1013 48%, #f0562a 60%, #f7a64a 76%, #fff1dc) 0 100% / 100% 240% no-repeat;
+	background: linear-gradient(#3a322d, #3a322d 30%, #a89c8e 50%, #faf6ef 62%, #efe7db 82%, #d8ccbb) 0 100% / 100% 240% no-repeat;
 	background-clip: text;
 	user-select: none;
 }
@@ -279,10 +279,10 @@ body .emvb-popup .emvb-popup__close {
 
 	.emvb-root .emvb-k-hero-word {
 		/* What the headline and buttons leave of the window, up to the full width. */
-		--size: min(36.5vw - 1.5rem, (min(100svh, 75rem) - 24rem) / 1.03);
+		--size: min(34.5vw - 1.5rem, (min(100svh, 75rem) - 24rem) / 1.03);
 		position: absolute;
 		top: 3.5rem;
-		left: var(--emvb-s-spacing-07);
+		left: calc(var(--emvb-s-spacing-07) - 0.028em);
 		line-height: 1.08;
 	}
 
@@ -344,7 +344,7 @@ body .emvb-popup .emvb-popup__close {
 @media (max-width: 1024px) {
 	/* Exactly over the photo: the name's height, less the photo's own pull upwards. */
 	.emvb-root .emvb-k-hero-fire.is-veil {
-		top: calc(36.5vw * 1.16 - 25vw);
+		top: calc(34.5vw * 1.25 - 25vw);
 		right: -4vw;
 		margin: 0;
 	}

@@ -5,8 +5,8 @@ See it rendered at `/style-guide` (hidden from search engines).
 
 ## Idea
 
-Robata means fireside. The site is the grill at night: charcoal grounds, letters that heat up like
-coals, and Robata's own photo of beef over flames, cut out so it burns behind the name. Japanese
+Robata means fireside. The site is the grill at night: charcoal grounds, a name that lights up
+in warm white, and Robata's own photo of beef over flames, cut out so it burns behind the name. Japanese
 headings run downwards in Mincho, in the colour of embers. The logo keeps its white card and red frame.
 Corners are square and photos overlap the edges of sections.
 
@@ -25,9 +25,11 @@ Corners are square and photos overlap the edges of sections.
 
 Four font files, weights included. Do not add a fifth.
 
-- **Antonio 700**, uppercase: h1, h2, h3 and the giant ROBATA. It has no ₱, so never set prices in it.
+- **Antonio 700**, uppercase: h1, h2 and h3. It has no ₱, so never set prices in it.
 - **Archivo 400 and 700**: everything else, including prices.
-- **Shippori Mincho 600**: Japanese only. `public/fonts` holds kana and the kanji in use (34 KB instead
+- **Shippori Mincho 600**: Japanese, and the giant ROBATA. Its R, O, B, A and T are our own drawings in the
+  same file, with the logo's tall proportions and brush-cut strokes. It has no other Latin letters. To
+  change them, edit `design/robata-letters.py` and run it on the font file. `public/fonts` holds kana and the kanji in use (35 KB instead
   of 1.4 MB). Other kanji show in the visitor's own Mincho until the file is cut again.
 
 Sizes grow with the window, from 375 to 1440px: h1 50 to 108, h2 40 to 68, h3 26 to 34, h4 20 to 24,
@@ -55,7 +57,7 @@ EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in
 - **Photo** (`image_wrapper` + `image_cover`): 4:5, or `is-landscape` 4:3, `is-square` 1:1.
 - **Action bar** (`action-bar_component`): phones only, in the Footer part: Menu, Platters, Branches.
   The footer keeps 65px free for it.
-- **Hero** (`hero_*`): the giant name in front of the fire cutout, then the h1. The letters end paler than the flames so the name reads clearly, and the photo shows faintly through them.
+- **Hero** (`hero_*`): the giant name in front of the fire cutout, then the h1. The letters are a soft white gradient, easy on the eyes beside the flames, and the photo shows faintly through them.
 - **Fireside** (`fireside_*`): two photos that overlap the next section.
 - **Counter** (`counter_*`): dishes in one row. They pass sideways on a computer; visitors swipe on a phone.
 - **Branch card** (`branch_*`): on Home and the food pages, from the "Section: Branches" theme part.
