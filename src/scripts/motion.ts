@@ -86,8 +86,9 @@ gsap.matchMedia().add({ wide: "(min-width: 1025px)", any: "all" }, ({ conditions
 		gsap.to(track, { scrollLeft: () => track.scrollWidth - track.clientWidth, scrollTrigger: { ...scrub(section, "top 80px", "bottom bottom"), invalidateOnRefresh: true } });
 	}
 
+	// aria "none": the words stay readable text, as a paragraph may not carry the label SplitText adds.
 	for (const text of all(".emvb-k-text-style-statement"))
-		gsap.from(SplitText.create(text, { type: "words" }).words, { opacity: 0.5, stagger: 0.1, scrollTrigger: scrub(text, "top 85%", "bottom 45%") });
+		gsap.from(SplitText.create(text, { type: "words", aria: "none" }).words, { opacity: 0.5, stagger: 0.1, scrollTrigger: scrub(text, "top 85%", "bottom 45%") });
 
 	for (const room of all(".emvb-k-room-media"))
 		gsap.fromTo(room, { "--light": 0 }, { "--light": 1, scrollTrigger: scrub(room, "top 70%", "top 5%") });
