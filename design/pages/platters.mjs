@@ -6,7 +6,7 @@ export const platters = (ctx) => ({
 	title: "Platters",
 	slug: "platters",
 	seo: {
-		title: "Sushi and party platters in Kidapawan",
+		title: "ROBATA | PLATTERS - Sushi and Party Platters in Kidapawan",
 		description: "Sushi, ribs and mixed food platters for parties in Kidapawan City, from ₱1,200. Order by phone or Messenger.",
 	},
 	layout: layout("platters", [

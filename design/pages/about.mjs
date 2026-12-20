@@ -5,7 +5,7 @@ export const about = (ctx) => ({
 	title: "About",
 	slug: "about",
 	seo: {
-		title: "About our Japanese izakaya",
+		title: "ROBATA | ABOUT - Japanese Izakaya by Chef Alexander",
 		description: "Robata is a modern Japanese izakaya by Chef Alexander Sebastian, with branches in Kidapawan City, Davao City and General Santos City.",
 	},
 	layout: layout("about", [

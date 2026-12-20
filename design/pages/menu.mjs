@@ -29,7 +29,7 @@ export const menu = (ctx) => ({
 	title: "Menu",
 	slug: "menu",
 	seo: {
-		title: "Japanese menu and prices",
+		title: "ROBATA | MENU - Skewers, Sushi, Ramen and Steak Prices",
 		description: "Menu of Robata Kidapawan with prices: skewers from ₱155, ramen from ₱290, sushi, sashimi, donburi, USDA Angus and wagyu steaks, cocktails and coffee.",
 	},
 	layout: layout("menu", [

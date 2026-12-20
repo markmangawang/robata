@@ -21,7 +21,6 @@ import siteCss from "../../public/styles/site.css?raw";
 
 type Props = {
 	title: string;
-	pageTitle?: string | null;
 	description?: string | null;
 	image?: string | null;
 	canonical?: string | null;
@@ -37,7 +36,7 @@ type Props = {
 	jsonLd?: string;
 };
 
-const { title, pageTitle, description, image, content, is404, isFront, dir, translations, jsonLd } =
+const { title, description, image, content, is404, isFront, dir, translations, jsonLd } =
 	Astro.props;
 const settings = await getSiteSettingsWithCacheHint();
 
@@ -56,7 +55,9 @@ if (Astro.cache?.enabled && !personalized) Astro.cache.set(settings.cacheHint);
 const fonts = new Set([...theme.css.matchAll(/url\("([^"]+)"\)[^}]*U\+0000-00FF/g)].map(([, url]) => url));
 
 const { siteTitle, siteTagline } = resolveStarterSiteIdentity(settings.data);
-const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
+// "ROBATA | MENU - Skewers…" is written in a page's SEO title. A page without one gets "ROBATA | ITS NAME".
+const name = `${siteTitle} | `.toUpperCase();
+const fullTitle = title.startsWith(name) ? title : name + title.toUpperCase();
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -64,7 +65,7 @@ const pageCtx = createPublicPageContext({
 	kind: content ? "content" : "custom",
 	pageType: "website",
 	title: fullTitle,
-	pageTitle: pageTitle ?? title,
+	pageTitle: fullTitle,
 	description: description ?? siteTagline,
 	canonical: Astro.props.canonical,
 	image,

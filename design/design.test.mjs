@@ -59,6 +59,12 @@ test("every photo says what it shows", () => {
 	}
 });
 
+test("search titles follow ROBATA | PAGE - details, short enough for Google", () => {
+	const titles = documents.filter(({ seo }) => seo && !seo.noIndex).map(({ seo }) => seo.title);
+	assert.equal(new Set(titles).size, 8);
+	for (const title of titles) assert.match(title, /^(?=.{1,60}$)ROBATA \| [A-Z ]+ - \S/);
+});
+
 test("links to menu sections land on one", () => {
 	const nodes = documents.flatMap(({ layout }) => walk(layout.root));
 	const ids = nodes.map(({ htmlId }) => htmlId).filter(Boolean);

@@ -11,7 +11,7 @@ const block = (title, children) =>
 export const styleGuide = () => ({
 	title: "Style guide",
 	slug: "style-guide",
-	seo: { title: "Style guide", noIndex: true },
+	seo: { title: "ROBATA | STYLE GUIDE", noIndex: true },
 	layout: layout("guide", [
 		section("page-header", [
 			flex("content_component", [

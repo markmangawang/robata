@@ -45,7 +45,7 @@ const branchPage = (branch, { seo, lead, image, more }) => (ctx) => ({
 
 export const kidapawan = branchPage(KIDAPAWAN, {
 	seo: {
-		title: "Japanese restaurant in Kidapawan City",
+		title: "ROBATA | KIDAPAWAN - Japanese Restaurant, Quezon Blvd",
 		description: "Robata Kidapawan on Quezon Boulevard, Poblacion: skewers, steaks, ramen and sushi, with a private room. Open daily from 11 AM. Call 0947-382-3747.",
 	},
 	lead: "Japanese restaurant on Quezon Boulevard, with a long counter in front of the open kitchen and a private room for groups.",
@@ -69,7 +69,7 @@ const otherBranch = (branch, { picture, ...options }) => branchPage(branch, {
 
 export const azuela = otherBranch(AZUELA, {
 	seo: {
-		title: "Japanese restaurant at Azuela Cove, Davao City",
+		title: "ROBATA | DAVAO AZUELA - Japanese Restaurant, Azuela Cove",
 		description: "Robata at G Center, Azuela Cove, Lanang, Davao City: Japanese grill, sushi and ramen by Chef Alexander Sebastian. Open daily, 11 AM to 9 PM. Call 0981-097-1375.",
 	},
 	lead: "Japanese izakaya on the ground floor of G Center, Azuela Cove, in Lanang. Dine in, takeout and curbside pickup.",
@@ -79,7 +79,7 @@ export const azuela = otherBranch(AZUELA, {
 
 export const tulip = otherBranch(TULIP, {
 	seo: {
-		title: "Japanese restaurant on Tulip Drive, Davao City",
+		title: "ROBATA | DAVAO TULIP DRIVE - Japanese Restaurant, Matina",
 		description: "Robata at The Compound, Tulip Drive, Matina, Davao City: modern Japanese izakaya by Chef Alexander Sebastian. Call 0945-630-5494 or send a message.",
 	},
 	lead: "Modern Japanese izakaya at The Compound on Villa-Abrille Drive, also called Tulip Drive, in Matina.",
@@ -89,7 +89,7 @@ export const tulip = otherBranch(TULIP, {
 
 export const gensan = otherBranch(GENSAN, {
 	seo: {
-		title: "Japanese restaurant in General Santos City",
+		title: "ROBATA | GENSAN - Japanese Restaurant, General Santos City",
 		description: "Robata Gensan at SM City General Santos: Japanese grill, sushi and ramen by Chef Alexander Sebastian. Open daily, 11 AM to 9 PM. Call 0948-931-6222.",
 	},
 	lead: "Japanese izakaya at SM City General Santos. Dine in, takeout and curbside pickup.",

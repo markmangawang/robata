@@ -92,3 +92,8 @@ EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in
 Only for what EmVB has no setting for: vertical text, the hero, the overlapping photos, the counter,
 the scroll scenes, hover zoom, focus rings, price leaders and the wave pattern. It is written into every
 page. EmVB's element rules weigh one class, so a rule that replaces one starts with `.emvb-root`.
+
+## Search titles
+
+`ROBATA | PAGE - What a searcher wants to know`, 60 characters at most or Google cuts it off. Write the whole
+title in the page's SEO panel. A page without one shows `ROBATA | PAGE NAME`.

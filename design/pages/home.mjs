@@ -124,7 +124,7 @@ export const home = (ctx) => ({
 	slug: "home",
 	// EmDash adds "| Robata" to every SEO title.
 	seo: {
-		title: "Japanese restaurant in Kidapawan, Davao and GenSan",
+		title: "ROBATA | HOME - Japanese Grill in Kidapawan, Davao & GenSan",
 		description: "Japanese grill, sushi and ramen by Chef Alexander Sebastian, with branches in Kidapawan City, Davao City and General Santos. Open daily from 11 AM.",
 	},
 	layout: layout("home", [
