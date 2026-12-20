@@ -51,7 +51,7 @@ EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in
 
 ## Components
 
-- **Button**: red. `is-secondary` is an outline.
+- **Button**: red. `is-secondary` is an outline. In a branch page's hero, the Messenger button is an icon from 768px up.
 - **Sign** (`sign_component`): Japanese, written downwards. `is-large` for a section's own heading.
   Decorative, so always `aria-hidden`.
 - **Photo** (`image_wrapper` + `image_cover`): 4:5, or `is-landscape` 4:3, `is-square` 1:1.
