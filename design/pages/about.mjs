@@ -1,4 +1,4 @@
-import { button, el, flex, grid, heading, layout, photo, section, sign, text } from "../lib/nodes.mjs";
+import { box, button, el, flex, grid, heading, layout, photo, section, sign, text } from "../lib/nodes.mjs";
 
 /** Only facts from Robata's page and photos. The chef's own story is still to come from Robata. */
 export const about = (ctx) => ({
@@ -9,15 +9,20 @@ export const about = (ctx) => ({
 		description: "Robata is a modern Japanese izakaya by Chef Alexander Sebastian, with branches in Kidapawan City, Davao City and General Santos City.",
 	},
 	layout: layout("about", [
-		section("page-header", [
-			grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
-				flex("content_component", [
-					heading(1, "About Robata"),
-					text("A modern Japanese izakaya by Chef Alexander Sebastian, in Kidapawan City, Davao City and General Santos City.", "text-size-lead"),
-				], { style: { alignSelf: "center" } }),
-				photo({ ...ctx.image("robata-chef-alexander.webp"), priority: true }),
+		// The kitchen behind a noren, the split curtain in a Japanese restaurant's doorway (site.css, motion.ts).
+		section("doorway", [
+			flex("doorway_content", [
+				heading(1, "Step inside Robata"),
+				text("A modern Japanese izakaya by Chef Alexander Sebastian, in Kidapawan City, Davao City and General Santos City.", "text-size-lead"),
 			]),
-		], { padding: "padding-section-medium" }),
+			box("doorway_component", [
+				el("image", "doorway_image", { ...ctx.image("robata-chef-alexander.webp"), priority: true }),
+				flex("noren_component", [..."ろばた"].map((letter) => text(letter, "noren_panel")), {
+					attributes: [{ name: "aria-hidden", value: "true" }],
+					editorLabel: "Noren: robata",
+				}),
+			]),
+		], { padding: null }),
 		section("grill", [
 			grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
 				photo(ctx.image("robata-torch-grill.webp")),

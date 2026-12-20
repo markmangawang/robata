@@ -59,6 +59,9 @@ EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in
   The footer keeps 65px free for it.
 - **Hero** (`hero_*`): the giant name in front of the fire cutout, then the h1. The letters are a soft white gradient, easy on the eyes beside the flames, and the photo shows faintly through them.
 - **Fireside** (`fireside_*`): two photos that overlap the next section.
+- **Doorway** (`doorway_*`, `noren_*`): the About hero. The kitchen behind a red noren, the split curtain of a
+  Japanese restaurant, with ろばた (robata) on its three panels. The cloth covers the photo's ceiling, so a new photo
+  needs its faces below the top quarter.
 - **Counter** (`counter_*`): dishes in one row. They pass sideways on a computer; visitors swipe on a phone.
 - **Branch card** (`branch_*`): on Home and the food pages, from the "Section: Branches" theme part.
 - **Price list**: EmVB's Price list element, styled in site.css.
@@ -72,6 +75,7 @@ EmVB ids allow no underscore, so `hero_component` is `.emvb-k-hero-component` in
 | `hero_component` | ROBATA shrinks into the logo, the fire grows, sparks rise |
 | `section_counter` | The dishes pass sideways |
 | `text-style-statement` | Words darken one by one, from 50% so they stay readable |
+| `doorway_component` | The noren swings away, the kitchen comes closer |
 | `room_media` | The lamps come up |
 | `image_wrapper` | The photo drifts inside its frame (not inside links) |
 | `sign_component` | The characters are written from top to bottom |

@@ -70,7 +70,8 @@ src/               Astro layout, routes, scroll motion (scripts/motion.ts), head
 - After the launch, add the site to Google Search Console with `/sitemap.xml`, and link each branch's
   Google Business Profile and Facebook page to its own page here (such as `/kidapawan`).
 - Set `EMDASH_DATA_DIR` to a folder on a persistent volume, and `EMDASH_SITE_URL` to the public address.
-  `EMDASH_SITE_URL` must also be set when you run `npm run build`, or photos are not resized.
+  Both must also be set when you run `npm run build`: the build fixes the folder, and without the address
+  photos are not resized.
 - Let the host or proxy compress `.js` and `.css` files. The site compresses only its pages.
 - Put a CDN in front of `/_image` if you can. Photos are resized on request and may be cached for good.
 - Keep the same `EMDASH_ENCRYPTION_KEY`, and never commit `.env`.

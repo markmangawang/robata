@@ -224,6 +224,13 @@ const components = [
 	cls("room_content", stack("05", { position: "relative", zIndex: 1, alignItems: "flex-start", maxWidth: rem(34) })),
 	cls("gallery_list", { gap: sp("05") }),
 
+	// About: the kitchen seen through a doorway, under a red noren.
+	cls("doorway_content", stack("05", { justifyContent: "center", alignItems: "flex-start", minWidth: px(0) })),
+	cls("doorway_component", { overflow: "hidden" }),
+	cls("doorway_image", { width: pct(100), height: pct(100), objectFit: "cover", objectPosition: "bottom" }),
+	cls("noren_component", row("01", { alignItems: "stretch", flexWrap: "nowrap" })),
+	cls("noren_panel", { fontFamily: JAPANESE, fontWeight: 600, lineHeight: 1, textAlign: "center", backgroundColor: c("brand-red"), color: c("text-primary") }),
+
 	// Price lists
 	cls("price-list_component", { gap: sp("04") }),
 	cls("price-list_group", stack("05", { alignItems: "stretch", minWidth: px(0) })),

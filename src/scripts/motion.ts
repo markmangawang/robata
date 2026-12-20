@@ -80,6 +80,12 @@ gsap.matchMedia().add({ wide: "(min-width: 1025px)", any: "all" }, ({ conditions
 			.to({}, { duration: 0.05 });
 	}
 
+	// Scrolling walks in under the noren: the cloth swings away and the kitchen comes closer.
+	for (const door of all(".emvb-k-doorway-component"))
+		gsap.timeline({ scrollTrigger: scrub(door, "top 81px", "bottom top") })
+			.to(door.querySelectorAll(".emvb-k-noren-panel"), { rotationX: -80, stagger: 0.06 })
+			.to(door.querySelector(".emvb-k-doorway-image"), { scale: 1.15, transformOrigin: "35% 60%", duration: 0.62 }, 0);
+
 	// Dishes pass along the counter. scrollLeft, so keyboard focus still brings a dish into view.
 	if (wide) for (const section of all(".emvb-k-section-counter")) {
 		const track = section.querySelector(".emvb-k-counter-track")!;

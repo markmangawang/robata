@@ -565,6 +565,137 @@ body .emvb-popup .emvb-popup__close {
 	}
 }
 
+/* ---------- About: the kitchen behind a noren ---------- */
+
+/* The doorway fills the section's right side, from the header down to the next section. */
+.emvb-root .emvb-k-section-doorway {
+	--door: 100vw;
+	--cloth: calc(var(--door) * 0.22);
+	position: relative;
+	overflow-x: clip;
+}
+
+.emvb-root .emvb-k-doorway-component {
+	position: relative;
+	aspect-ratio: 1;
+}
+
+.emvb-root .emvb-k-doorway-content {
+	padding-block: var(--emvb-s-spacing-07) var(--emvb-s-spacing-08);
+}
+
+/* The rail. */
+.emvb-root .emvb-k-noren-component {
+	position: absolute;
+	inset: 0 -0.5rem auto;
+	padding: 0 0.5rem;
+	perspective: 50rem;
+	perspective-origin: 50% 100%;
+}
+
+.emvb-root .emvb-k-noren-component::before {
+	content: "";
+	position: absolute;
+	inset: 0.75rem 0 auto;
+	height: 0.6rem;
+	background: linear-gradient(#8a5a36, #4b2c18);
+	box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.5);
+}
+
+/* Cloth: loops over the rail, then folds of light and shade. */
+.emvb-root .emvb-k-noren-panel {
+	position: relative;
+	flex: 1;
+	display: grid;
+	place-items: center;
+	height: var(--cloth);
+	margin-top: 1.9rem;
+	font-size: calc(var(--cloth) * 0.62);
+	background-image:
+		linear-gradient(rgb(0 0 0 / 0.22), transparent 30%, transparent 92%, rgb(0 0 0 / 0.25)),
+		linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 12% 28%, rgb(0 0 0 / 0.14) 40%, rgb(255 255 255 / 0.07) 56%, transparent 70%, rgb(0 0 0 / 0.12) 84%, transparent 92%, rgb(0 0 0 / 0.28));
+	border-radius: 0 0 50% 50% / 0 0 3% 3%;
+	box-shadow: 0 1rem 1.5rem rgb(0 0 0 / 0.35);
+	transform-origin: 50% -1.2rem;
+	user-select: none;
+}
+
+.emvb-root .emvb-k-noren-panel::before {
+	content: "";
+	position: absolute;
+	inset: -1.35rem 8% 100%;
+	height: 1.4rem;
+	background: repeating-linear-gradient(90deg, #b01216 0 14%, transparent 14% 28.67%);
+}
+
+/* Someone just went in: the cloth swings until it hangs still. */
+@media (prefers-reduced-motion: no-preference) {
+	.emvb-root .emvb-k-noren-panel {
+		animation: noren 3.2s ease-in-out backwards;
+	}
+
+	.emvb-root .emvb-k-noren-panel:nth-child(2) {
+		animation-delay: 0.12s;
+	}
+
+	.emvb-root .emvb-k-noren-panel:nth-child(3) {
+		animation-delay: 0.24s;
+	}
+
+	@keyframes noren {
+		0% { rotate: x -58deg; }
+		22% { rotate: x 24deg; }
+		42% { rotate: x -14deg; }
+		62% { rotate: x 8deg; }
+		80% { rotate: x -3deg; }
+	}
+}
+
+@media (max-width: 1024px) {
+	/* The doorway first, edge to edge, then the words. */
+	.emvb-root .emvb-k-section-doorway .emvb-k-container-large {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.emvb-root .emvb-k-doorway-component {
+		order: -1;
+		width: auto;
+		margin-inline: calc(50% - 50vw);
+	}
+}
+
+@media (min-width: 1025px) {
+	.emvb-root .emvb-k-section-doorway {
+		--tall: clamp(32rem, 100svh - 81px, 60rem);
+		--door: min(58vw, var(--tall) * 1.05);
+		--cloth: calc(var(--tall) * 0.22);
+		/* Light from the kitchen on the wall. */
+		background: radial-gradient(45% 70% at calc(100% - var(--door)) 70%, rgb(224 160 99 / 0.2), transparent);
+	}
+
+	.emvb-root .emvb-k-doorway-component {
+		position: absolute;
+		inset: 0 0 0 auto;
+		box-sizing: border-box;
+		width: var(--door);
+		aspect-ratio: auto;
+		/* The door post. */
+		border-left: 0.9rem solid;
+		border-image: linear-gradient(90deg, #3a2113, #8a5a36 45%, #4b2c18) 1;
+	}
+
+	.emvb-root .emvb-k-doorway-content {
+		box-sizing: border-box;
+		min-height: var(--tall);
+		max-width: min(36rem, 100vw - var(--door) - 2 * var(--emvb-s-spacing-07));
+	}
+
+	.emvb-root .emvb-k-doorway-content h1 {
+		font-size: min(var(--emvb-fs-heading-01), 7vw);
+	}
+}
+
 /* ---------- Price lists ---------- */
 
 .emvb-root .emvb-price-list-head {
